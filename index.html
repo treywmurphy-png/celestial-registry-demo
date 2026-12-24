@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Celestial Registry — Name a Star or Dedicate a Piece of the Moon</title>
+<meta name="description" content="Symbolic star and moon keepsake gifts with an instant certificate, interactive sky map and QR dedication page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23060a17'/%3E%3Cpath d='M16 4l3.2 8.2L28 13l-6.6 5.4L23.4 27 16 22.3 8.6 27l2-8.6L4 13l8.8-.8z' fill='%23e5c158'/%3E%3C/svg%3E">
+</head>
+<body>
+<canvas id="starfield" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Celestial Registry home">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M16 5.5l2.6 6.7 7.2.5-5.5 4.6 1.8 7-6.1-3.9-6.1 3.9 1.8-7-5.5-4.6 7.2-.5z" fill="currentColor"/></svg>
+    <span class="brand-name">Celestial<br>Registry</span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#packages">Packages</a>
+    <a href="#builder">Create Yours</a>
+    <a href="#how">How It Works</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn-ghost nav-cta" href="#builder">Design a Gift</a>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="rule"></span> Symbolic Keepsake Gifts <span class="rule"></span></p>
+      <h1>Name a Star or Dedicate a Piece <em>of the Moon</em></h1>
+      <p class="lede">Give someone a place in the night sky — a keepsake certificate, a sky map of their star, and a dedication page they can open with a single scan.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#builder">Create Your Gift</a>
+        <a class="btn btn-outline" href="#packages">View Packages</a>
+      </div>
+      <ul class="props">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M14 3v4h4M9.5 12h6M9.5 15.5h6M9.5 8.5h2" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+          <span><strong>Instant PDF Certificate</strong>Ready to print or send the moment you order</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M14 14h3v3h-3zM18 18h2v2h-2zM14 19h2M19 14h1" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+          <span><strong>Sky Map &amp; QR Dedication Page</strong>Scan the certificate to open their personal star page</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>
+          <span><strong>Unique Real Coordinates</strong>Every dedication is tied to a real star or lunar location</span>
+        </li>
+      </ul>
+      <p class="hero-note">A symbolic keepsake gift — every star and lunar acre is recorded in our private Celestial Registry catalog.</p>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-card">
+        <div class="hero-card-inner">
+          <svg class="hero-emblem" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="none" stroke="#b8963e" stroke-width=".8"/><circle cx="32" cy="32" r="25" fill="none" stroke="#b8963e" stroke-width=".4"/><path d="M32 12l4.6 12 12.8.8-9.9 8.1 3.2 12.4L32 38.6l-10.7 6.7 3.2-12.4-9.9-8.1 12.8-.8z" fill="none" stroke="#a8852f" stroke-width="1.1"/></svg>
+          <p class="hc-kicker">Certificate of Dedication</p>
+          <p class="hc-name">Sarah Mitchell</p>
+          <p class="hc-line">A star in the constellation of Orion</p>
+          <div class="hc-meta"><span>RA 05h 36m 12.8s</span><span>Dec −01° 12′ 07″</span></div>
+          <p class="hc-foot">Recorded in the Celestial Registry Private Catalog</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="section" id="packages">
+    <div class="section-head">
+      <p class="eyebrow"><span class="rule"></span> Gift Packages <span class="rule"></span></p>
+      <h2>Choose Their Keepsake</h2>
+    </div>
+
+    <div class="pkg-grid">
+      <article class="pkg-line">
+        <header class="pkg-line-head">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l4.6 12.2L41.5 19l-10 8.1 3.2 12.6L24 32.8l-10.7 6.9 3.2-12.6-10-8.1 12.9-.8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <h3>Star Dedication</h3>
+          <p>A real star with real coordinates, named for someone you love.</p>
+        </header>
+        <div class="pkg-options">
+          <div class="pkg">
+            <div class="pkg-top"><h4>Digital Keepsake</h4><span class="price">$29</span></div>
+            <ul>
+              <li>Instant PDF certificate</li>
+              <li>Interactive sky map &amp; QR dedication page</li>
+              <li>Unique real star coordinates</li>
+            </ul>
+            <button class="btn btn-outline btn-block" data-pick="star-digital">Choose Digital</button>
+          </div>
+          <div class="pkg pkg-featured">
+            <span class="tag">Most Gifted</span>
+            <div class="pkg-top"><h4>Framed Print + Digital</h4><span class="price">$59</span></div>
+            <ul>
+              <li>Everything in Digital Keepsake</li>
+              <li>Premium framed certificate print</li>
+              <li>Ready to hang or gift</li>
+            </ul>
+            <button class="btn btn-gold btn-block" data-pick="star-framed">Choose Framed</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="pkg-line">
+        <header class="pkg-line-head">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 6a18 18 0 1 0 12 31.5A15 15 0 0 1 30 6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="17" cy="22" r="2.2" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="23" cy="32" r="1.6" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+          <h3>Lunar Keepsake Acre</h3>
+          <p>A symbolic acre on the Moon, placed in a named lunar region.</p>
+        </header>
+        <div class="pkg-options">
+          <div class="pkg">
+            <div class="pkg-top"><h4>Digital Deed &amp; Moon Map</h4><span class="price">$25</span></div>
+            <ul>
+              <li>Instant PDF lunar deed certificate</li>
+              <li>Moon map &amp; QR dedication page</li>
+              <li>Lunar latitude &amp; longitude</li>
+            </ul>
+            <button class="btn btn-outline btn-block" data-pick="moon-digital">Choose Digital</button>
+          </div>
+          <div class="pkg">
+            <div class="pkg-top"><h4>Framed Print + Digital</h4><span class="price">$55</span></div>
+            <ul>
+              <li>Everything in Digital Deed</li>
+              <li>Premium framed deed print</li>
+              <li>Ready to hang or gift</li>
+            </ul>
+            <button class="btn btn-outline btn-block" data-pick="moon-framed">Choose Framed</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <p class="disclosure" role="note"><strong>Symbolic novelty gift</strong> — every dedication is recorded in the Celestial Registry private catalog. Not an official IAU astronomical designation or legal property deed.</p>
+  </section>
+
+  <!-- BUILDER -->
+  <section class="section builder-section" id="builder">
+    <div class="section-head">
+      <p class="eyebrow"><span class="rule"></span> Live Gift Builder <span class="rule"></span></p>
+      <h2>Design It &amp; Watch It Come to Life</h2>
+      <p class="section-sub">Type a name and your certificate updates instantly.</p>
+    </div>
+
+    <div class="builder">
+      <form class="panel" id="builderForm" autocomplete="off" onsubmit="return false">
+        <div class="switch" role="tablist" aria-label="Gift type">
+          <button type="button" class="switch-btn active" role="tab" aria-selected="true" data-mode="star">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.3 6.1 6.5.4-5 4 1.6 6.3L12 16.4l-5.4 3.4 1.6-6.3-5-4 6.5-.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            Star Dedication
+          </button>
+          <button type="button" class="switch-btn" role="tab" aria-selected="false" data-mode="moon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3.5a8.5 8.5 0 1 0 5.5 15A7.2 7.2 0 0 1 15 3.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            Moon Keepsake
+          </button>
+        </div>
+
+        <label class="field">
+          <span>Recipient Name</span>
+          <input type="text" id="fName" maxlength="32" value="Sarah Mitchell" placeholder="e.g. Sarah Mitchell">
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Occasion</span>
+            <select id="fOccasion">
+              <option>Anniversary</option>
+              <option>Birthday</option>
+              <option>Valentine's Day</option>
+              <option>Mother's Day</option>
+              <option>Father's Day</option>
+              <option>Christmas</option>
+              <option>Wedding</option>
+              <option>In Loving Memory</option>
+              <option>Just Because</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Dedication Date</span>
+            <input type="date" id="fDate" value="2026-12-24">
+          </label>
+        </div>
+
+        <label class="field" id="constWrap">
+          <span>Constellation</span>
+          <select id="fConst">
+            <option>Orion</option>
+            <option>Ursa Major</option>
+            <option>Cassiopeia</option>
+            <option>Leo</option>
+            <option>Lyra</option>
+            <option>Cygnus</option>
+          </select>
+        </label>
+        <label class="field hidden" id="regionWrap">
+          <span>Lunar Region</span>
+          <select id="fRegion">
+            <option>Sea of Tranquility</option>
+            <option>Ocean of Storms</option>
+            <option>Tycho Crater Highlands</option>
+            <option>Mare Serenitatis</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Personal Dedication <small id="noteCount">0/140</small></span>
+          <textarea id="fNote" rows="3" maxlength="140">To the one who lights up every night of my life. Forever yours, under the same stars.</textarea>
+        </label>
+
+        <fieldset class="field pkg-field">
+          <legend>Package</legend>
+          <div class="pkg-choice" id="pkgChoice"></div>
+        </fieldset>
+
+        <div class="assign-row">
+          <div class="assign-info">
+            <span class="assign-label" id="assignLabel">Assigned Star</span>
+            <span class="assign-val" id="assignVal"></span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="assignBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="assignBtnText">Assign Another Star</span>
+          </button>
+        </div>
+      </form>
+
+      <div class="preview">
+        <p class="preview-label">Live Certificate Preview</p>
+        <div class="cert-wrap">
+          <article class="cert" id="cert" aria-live="polite">
+            <div class="cert-frame">
+              <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
+              <p class="cert-brand">Celestial Registry</p>
+              <div class="cert-emblem" id="certEmblem"></div>
+              <h3 class="cert-title" id="certTitle">Certificate of Star Dedication</h3>
+              <p class="cert-presented" id="certPresented">This certifies that a star has been dedicated to</p>
+              <p class="cert-name" id="certName">Sarah Mitchell</p>
+              <div class="cert-divider"><span></span><i>✦</i><span></span></div>
+              <p class="cert-place" id="certPlace">in the constellation of <strong>Orion</strong></p>
+              <p class="cert-note" id="certNote"></p>
+              <dl class="cert-data" id="certData"></dl>
+              <div class="cert-bottom">
+                <div class="cert-sign"><span class="sig">Celestial Registry</span><small>Registrar</small></div>
+                <div class="cert-qr" id="certQr" title="Scan to open the dedication page"></div>
+                <div class="cert-sign"><span class="sig" id="certOccasion">Anniversary</span><small>Occasion</small></div>
+              </div>
+              <p class="cert-foot">Recorded in the Celestial Registry Private Catalog</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="preview-actions">
+          <button type="button" class="btn btn-outline" id="qrBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14 14h3v3h-3zM18 18h2v2h-2zM14 19h2M19 14h1" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+            Preview QR Dedication Page
+          </button>
+          <button type="button" class="btn btn-gold" id="checkoutBtn">Checkout (Demo Preview)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <div class="section-head">
+      <p class="eyebrow"><span class="rule"></span> Simple as Stargazing <span class="rule"></span></p>
+      <h2>How It Works</h2>
+    </div>
+    <ol class="steps">
+      <li><span class="step-num">01</span><h3>Personalize</h3><p>Choose a star or a lunar acre, add their name, the date, and a short dedication.</p></li>
+      <li><span class="step-num">02</span><h3>Receive Instantly</h3><p>Your certificate PDF and QR dedication page are created right away and sent to your email.</p></li>
+      <li><span class="step-num">03</span><h3>Gift the Moment</h3><p>Print it, frame it, or send it digitally — they scan the QR code to see their place in the sky.</p></li>
+    </ol>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="section-head">
+      <p class="eyebrow"><span class="rule"></span> Questions <span class="rule"></span></p>
+      <h2>Frequently Asked</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Is this a real star?</summary>
+        <p>Yes — every star dedication is linked to a real star from public astronomical catalogs, with its real right ascension, declination, and constellation. The name you choose is recorded in our private Celestial Registry catalog; it is not an official name recognized by astronomers.</p>
+      </details>
+      <details>
+        <summary>How fast do I get it?</summary>
+        <p>Digital certificates and dedication pages are delivered instantly by email after checkout. Framed prints are produced and shipped after your order, and your digital files still arrive right away.</p>
+      </details>
+      <details>
+        <summary>Is this legal ownership?</summary>
+        <p>No. No one can legally own a star or land on the Moon. This is a symbolic novelty keepsake gift: a personalized certificate, sky or moon map, and a record in our private registry. It is not an official astronomical designation or a legal property deed.</p>
+      </details>
+      <details>
+        <summary>Can I see the dedication page before I buy?</summary>
+        <p>Absolutely. Use the Live Gift Builder above and tap “Preview QR Dedication Page” to see exactly what your recipient will see when they scan their certificate.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="brand footer-brand">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M16 5.5l2.6 6.7 7.2.5-5.5 4.6 1.8 7-6.1-3.9-6.1 3.9 1.8-7-5.5-4.6 7.2-.5z" fill="currentColor"/></svg>
+    <span class="brand-name">Celestial<br>Registry</span>
+  </div>
+  <p class="footer-note">Symbolic novelty gifts recorded in the Celestial Registry private catalog. Not affiliated with NASA or the International Astronomical Union (IAU).</p>
+  <p class="footer-copy">© 2026 Celestial Registry · Demo Preview</p>
+</footer>
+
+<!-- QR DEDICATION MODAL -->
+<div class="modal" id="qrModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel phone-panel">
+    <button class="modal-close" data-close aria-label="Close">&times;</button>
+    <p class="modal-kicker" id="qrModalTitle">What your recipient sees after scanning</p>
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-screen" id="dedPage"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="coModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel co-panel">
+    <button class="modal-close" data-close aria-label="Close">&times;</button>
+    <p class="eyebrow small"><span class="rule"></span> Checkout <span class="rule"></span></p>
+    <h3 id="coTitle">Your Order</h3>
+    <div class="co-summary" id="coSummary"></div>
+    <div class="co-fields">
+      <label class="field"><span>Email for delivery</span><input type="email" placeholder="you@example.com" disabled></label>
+    </div>
+    <p class="disclosure co-disclosure"><strong>Symbolic novelty gift</strong> — every dedication is recorded in the Celestial Registry private catalog. Not an official IAU astronomical designation or legal property deed.</p>
+    <button class="btn btn-gold btn-block" id="coPay">Complete Order</button>
+    <p class="co-demo" id="coDemo">Demo preview — no real payment is connected yet.</p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
