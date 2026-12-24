@@ -65,21 +65,60 @@
     'Tycho Crater Highlands':  { lat: -43.3, lon: -11.2, x: 46, y: 80 },
     'Mare Serenitatis':        { lat: 28.0, lon: 17.5,  x: 58, y: 28 },
   };
+  // Real binary / double star systems (J2000 coordinates of the primary)
+  const BINARIES = [
+    { n: 'Albireo AB',      c: 'Cygnus',          ra: '19h 30m 43.3s', dec: '+27° 57′ 35″', a: 'Albireo A', b: 'Albireo B', sep: '34″' },
+    { n: 'Mizar & Alcor',   c: 'Ursa Major',      ra: '13h 23m 55.5s', dec: '+54° 55′ 31″', a: 'Mizar',     b: 'Alcor',     sep: '12′' },
+    { n: 'Castor AB',       c: 'Gemini',          ra: '07h 34m 36.0s', dec: '+31° 53′ 18″', a: 'Castor A',  b: 'Castor B',  sep: '5″' },
+    { n: 'Cor Caroli AB',   c: 'Canes Venatici',  ra: '12h 56m 01.7s', dec: '+38° 19′ 06″', a: 'Cor Caroli A', b: 'Cor Caroli B', sep: '19″' },
+    { n: 'Gamma Arietis',   c: 'Aries',           ra: '01h 53m 31.8s', dec: '+19° 17′ 37″', a: 'γ¹ Arietis', b: 'γ² Arietis', sep: '8″' },
+  ];
+  // Real open clusters / sky sectors (J2000 center coordinates)
+  const SECTORS = [
+    { n: 'Pleiades (M45) · Taurus',            short: 'Pleiades (M45)',        c: 'Taurus',          ra: '03h 47m 24s', dec: '+24° 07′ 00″' },
+    { n: 'Hyades · Taurus',                    short: 'Hyades',                c: 'Taurus',          ra: '04h 27m 00s', dec: '+15° 52′ 00″' },
+    { n: 'Beehive Cluster (M44) · Cancer',     short: 'Beehive Cluster (M44)', c: 'Cancer',          ra: '08h 40m 24s', dec: '+19° 40′ 00″' },
+    { n: 'Coma Star Cluster · Coma Berenices', short: 'Coma Star Cluster',     c: 'Coma Berenices',  ra: '12h 25m 06s', dec: '+25° 51′ 00″' },
+    { n: 'Alpha Persei Cluster · Perseus',     short: 'Alpha Persei Cluster',  c: 'Perseus',         ra: '03h 24m 19s', dec: '+49° 51′ 40″' },
+  ];
   const PACKAGES = {
-    'star-digital': { mode: 'star', name: 'Star Dedication — Digital Keepsake', price: 29 },
-    'star-framed':  { mode: 'star', name: 'Star Dedication — Framed Print + Digital', price: 59 },
+    'star-digital': { mode: 'star', name: 'Single Star — Digital Keepsake', price: 29 },
+    'star-framed':  { mode: 'star', name: 'Single Star — Framed Print + Digital', price: 59 },
+    'couple-digital': { mode: 'couple', name: 'Couples Binary Star — Digital Keepsake', price: 49 },
+    'couple-framed':  { mode: 'couple', name: 'Couples Binary Star — Framed Print + Digital', price: 89 },
+    'custom-digital': { mode: 'custom', name: 'Custom Constellation — Digital Keepsake', price: 79 },
+    'custom-framed':  { mode: 'custom', name: 'Custom Constellation — Framed Print + Digital', price: 129 },
     'moon-digital': { mode: 'moon', name: 'Lunar Keepsake Acre — Digital Deed & Moon Map', price: 25 },
     'moon-framed':  { mode: 'moon', name: 'Lunar Keepsake Acre — Framed Print + Digital', price: 55 },
   };
 
   /* ---------- State ---------- */
-  const state = { mode: 'star', starIdx: { }, moonPlot: 1, pkg: 'star-digital', regId: '' };
+  const state = { mode: 'star', starIdx: { }, moonPlot: 1, binIdx: 0, secIdx: 0, shapeIdx: 0, pkg: 'star-digital', regId: '' };
   Object.keys(STARS).forEach(c => state.starIdx[c] = 0);
 
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const fName = $('#fName'), fOcc = $('#fOccasion'), fDate = $('#fDate'), fConst = $('#fConst'), fRegion = $('#fRegion'), fNote = $('#fNote');
+  const fFirst = $('#fFirst'), fSecond = $('#fSecond'), fCName = $('#fCName'), fBinary = $('#fBinary'), fSector = $('#fSector');
+  const starNameInputs = Array.from(document.querySelectorAll('.star-name'));
+
+  function coupleNames() {
+    const a = fFirst.value.trim() || 'First Name', b = fSecond.value.trim() || 'Second Name';
+    return { a, b, full: a + ' & ' + b };
+  }
+  function customStarNames() { return starNameInputs.map(i => i.value.trim()); }
+  function recipientLabel() {
+    if (state.mode === 'couple') return coupleNames().full;
+    if (state.mode === 'custom') return fCName.value.trim() || 'Your Constellation';
+    return fName.value.trim() || 'Your Recipient';
+  }
+  // Mini-constellation shapes: 5 points in a 0-100 box
+  const SHAPES = [
+    [[16, 66], [32, 34], [52, 52], [70, 24], [86, 60]],
+    [[14, 40], [34, 66], [52, 30], [72, 64], [88, 36]],
+    [[18, 28], [30, 70], [52, 46], [72, 72], [84, 30]],
+  ];
 
   function newRegId() {
     const n = 1000 + Math.floor(Math.random() * 9000);
@@ -107,6 +146,9 @@
   /* ---------- Emblems ---------- */
   const starEmblem = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#b8963e" stroke-width=".8"/><circle cx="32" cy="32" r="25.5" fill="none" stroke="#b8963e" stroke-width=".35" stroke-dasharray="1 2"/><path d="M32 11l4.7 12.2 13 .8-10 8.2 3.2 12.6L32 37.9l-10.9 6.9 3.2-12.6-10-8.2 13-.8z" fill="none" stroke="#a8852f" stroke-width="1.1" stroke-linejoin="round"/><circle cx="32" cy="32" r="1.6" fill="#a8852f"/></svg>';
   const moonEmblem = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#b8963e" stroke-width=".8"/><circle cx="32" cy="32" r="25.5" fill="none" stroke="#b8963e" stroke-width=".35" stroke-dasharray="1 2"/><path d="M38 14a18 18 0 1 0 12 31A14.5 14.5 0 0 1 38 14z" fill="none" stroke="#a8852f" stroke-width="1.1" stroke-linejoin="round"/><circle cx="25" cy="30" r="2.2" fill="none" stroke="#a8852f" stroke-width=".8"/><circle cx="31" cy="40" r="1.5" fill="none" stroke="#a8852f" stroke-width=".8"/></svg>';
+
+  const coupleEmblem = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#b8963e" stroke-width=".8"/><circle cx="32" cy="32" r="25.5" fill="none" stroke="#b8963e" stroke-width=".35" stroke-dasharray="1 2"/><ellipse cx="32" cy="32" rx="21" ry="10" fill="none" stroke="#a8852f" stroke-width=".6" stroke-dasharray="1.5 1.8" transform="rotate(-22 32 32)"/><path d="M24 40l2.2-5.8 6.2-.4-4.7-3.9 1.5-6-5.2 3.3-5.2-3.3 1.5 6-4.7 3.9 6.2.4z" fill="#a8852f"/><path d="M43 31l1.6-4.2 4.5-.3-3.4-2.8 1.1-4.4-3.8 2.4-3.8-2.4 1.1 4.4-3.4 2.8 4.5.3z" fill="none" stroke="#a8852f" stroke-width="1" stroke-linejoin="round"/></svg>';
+  const customEmblem = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#b8963e" stroke-width=".8"/><circle cx="32" cy="32" r="25.5" fill="none" stroke="#b8963e" stroke-width=".35" stroke-dasharray="1 2"/><path d="M17 41l7-15 10 6 8-14 7 17" fill="none" stroke="#a8852f" stroke-width=".8"/><circle cx="17" cy="41" r="2.2" fill="#a8852f"/><circle cx="24" cy="26" r="2.6" fill="#a8852f"/><circle cx="34" cy="32" r="2" fill="#a8852f"/><circle cx="42" cy="18" r="2.4" fill="#a8852f"/><circle cx="49" cy="35" r="2" fill="#a8852f"/></svg>';
 
   /* ---------- QR-style visual (deterministic from Registry ID) ---------- */
   function qrSvg(seedStr) {
@@ -136,19 +178,38 @@
 
   /* ---------- Render certificate ---------- */
   function render() {
-    const name = fName.value.trim() || 'Your Recipient';
+    const mode = state.mode;
+    const name = recipientLabel();
     const note = fNote.value.trim();
-    const isStar = state.mode === 'star';
-    $('#certEmblem').innerHTML = isStar ? starEmblem : moonEmblem;
-    $('#certTitle').textContent = isStar ? 'Certificate of Star Dedication' : 'Lunar Keepsake Deed';
-    $('#certPresented').textContent = isStar ? 'This certifies that a star has been dedicated to' : 'This certifies that a symbolic lunar acre is dedicated to';
-    $('#certName').textContent = name;
+    const emblems = { star: starEmblem, moon: moonEmblem, couple: coupleEmblem, custom: customEmblem };
+    const titles = { star: 'Certificate of Star Dedication', moon: 'Lunar Keepsake Deed', couple: 'Couples Binary Star Certificate', custom: 'Custom Constellation Certificate' };
+    const presented = {
+      star: 'This certifies that a star has been dedicated to',
+      moon: 'This certifies that a symbolic lunar acre is dedicated to',
+      couple: 'This certifies that a binary star pair has been dedicated to',
+      custom: 'This certifies that a constellation has been named',
+    };
+    $('#certEmblem').innerHTML = emblems[mode];
+    $('#certTitle').textContent = titles[mode];
+    $('#certPresented').textContent = presented[mode];
+    const nameEl = $('#certName');
+    if (mode === 'couple') {
+      const cn = coupleNames();
+      nameEl.innerHTML = esc(cn.a) + ' <span class="amp">&amp;</span> ' + esc(cn.b);
+    } else {
+      nameEl.textContent = name;
+    }
+    nameEl.classList.toggle('cert-name-long', mode === 'couple' || mode === 'custom');
     $('#certNote').textContent = note ? '“' + note + '”' : '';
     $('#certOccasion').textContent = fOcc.value;
     $('#noteCount').textContent = fNote.value.length + '/140';
 
+    const diagram = $('#certDiagram'), starList = $('#certStars');
+    diagram.classList.toggle('hidden', mode !== 'custom');
+    starList.classList.toggle('hidden', mode !== 'custom');
+
     let rows;
-    if (isStar) {
+    if (mode === 'star') {
       const c = fConst.value, s = currentStar();
       $('#certPlace').innerHTML = 'in the constellation of <strong>' + esc(c) + '</strong>';
       rows = [
@@ -158,6 +219,32 @@
       $('#assignLabel').textContent = 'Assigned Star';
       $('#assignVal').textContent = s.n + ' · ' + state.regId;
       $('#assignBtnText').textContent = 'Assign Another Star';
+    } else if (mode === 'couple') {
+      const b = BINARIES[state.binIdx];
+      $('#certPlace').innerHTML = 'the binary star <strong>' + esc(b.n) + '</strong> in ' + esc(b.c);
+      rows = [
+        ['Binary System', b.n], ['Constellation', b.c], ['Right Ascension', b.ra],
+        ['Declination', b.dec], ['Dedication Date', fmtDate(fDate.value)], ['Registry ID', state.regId],
+      ];
+      $('#assignLabel').textContent = 'Assigned Binary Pair';
+      $('#assignVal').textContent = b.n + ' · ' + state.regId;
+      $('#assignBtnText').textContent = 'Assign Another Pair';
+      if (fBinary.value !== b.n) fBinary.value = b.n;
+    } else if (mode === 'custom') {
+      const sec = SECTORS[state.secIdx];
+      const names = customStarNames();
+      $('#certPlace').innerHTML = 'charted in the <strong>' + esc(sec.short) + '</strong> sector of ' + esc(sec.c);
+      diagram.innerHTML = constellationSvg(names, { dark: false });
+      const shown = names.map((n, i) => n || 'Star ' + (i + 1));
+      starList.innerHTML = shown.map((n, i) => '<li><span>' + (i + 1) + '</span>' + esc(n) + '</li>').join('');
+      rows = [
+        ['Sky Sector', sec.short], ['Constellation', sec.c], ['Center R.A.', sec.ra],
+        ['Center Dec.', sec.dec], ['Dedication Date', fmtDate(fDate.value)], ['Registry ID', state.regId],
+      ];
+      $('#assignLabel').textContent = 'Assigned Sky Sector';
+      $('#assignVal').textContent = sec.short + ' · ' + state.regId;
+      $('#assignBtnText').textContent = 'Assign Another Sector';
+      if (fSector.value !== sec.n) fSector.value = sec.n;
     } else {
       const mo = currentMoon();
       $('#certPlace').innerHTML = 'in the lunar region of <strong>' + esc(mo.region) + '</strong>';
@@ -171,6 +258,68 @@
     }
     $('#certData').innerHTML = rows.map(([k, v]) => '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>').join('');
     $('#certQr').innerHTML = qrSvg(state.regId + name);
+  }
+
+  /* ---------- Custom constellation diagram ---------- */
+  function constellationSvg(names, opts) {
+    const dark = opts.dark;
+    const pts = SHAPES[state.shapeIdx % SHAPES.length];
+    const lineCol = dark ? '#e5c158' : '#b8963e';
+    const starCol = dark ? '#f1d98a' : '#a8852f';
+    const labelCol = dark ? '#f6efe0' : '#3d3522';
+    let lines = '';
+    for (let i = 0; i < pts.length - 1; i++) {
+      lines += '<line x1="' + pts[i][0] + '" y1="' + (pts[i][1] * 0.72) + '" x2="' + pts[i + 1][0] + '" y2="' + (pts[i + 1][1] * 0.72) + '" stroke="' + lineCol + '" stroke-opacity="' + (dark ? '.55' : '.7') + '" stroke-width="' + (dark ? '.45' : '.5') + '"/>';
+    }
+    let stars = pts.map((p, i) => {
+      const x = p[0], y = p[1] * 0.72;
+      const label = names[i] !== undefined && names[i] !== '' ? names[i] : 'Star ' + (i + 1);
+      const r = [2.2, 2.7, 2.1, 2.5, 2.2][i];
+      const above = y > 36;
+      const ly = above ? y - 5 : y + 7.2;
+      const glow = dark ? '<circle cx="' + x + '" cy="' + y + '" r="6.5" fill="url(#cg)"/>' : '<circle cx="' + x + '" cy="' + y + '" r="4.6" fill="#b8963e" fill-opacity=".14"/>';
+      return '<g>' + glow + '<path d="M' + x + ' ' + (y - r * 1.9) + 'v' + (r * 3.8) + 'M' + (x - r * 1.9) + ' ' + y + 'h' + (r * 3.8) + '" stroke="' + starCol + '" stroke-width=".3" stroke-opacity=".75"/>' +
+        '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + starCol + '"/>' +
+        '<text x="' + x + '" y="' + ly + '" font-size="' + (dark ? 3.6 : 4) + '" fill="' + labelCol + '" text-anchor="middle" font-family="' + (dark ? 'Inter,sans-serif' : 'Cormorant Garamond,serif') + '" font-style="' + (dark ? 'normal' : 'italic') + '">' + esc(label) + '</text></g>';
+    }).join('');
+    if (dark) {
+      return '<svg class="sky" viewBox="0 0 100 100" role="img" aria-label="Custom constellation with named stars">' +
+        '<defs><radialGradient id="skybg2" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#14224d"/><stop offset="1" stop-color="#040714"/></radialGradient>' +
+        '<radialGradient id="cg"><stop offset="0" stop-color="#e5c158" stop-opacity=".7"/><stop offset="1" stop-color="#e5c158" stop-opacity="0"/></radialGradient>' +
+        '<clipPath id="skyc2"><circle cx="50" cy="50" r="49"/></clipPath></defs>' +
+        '<circle cx="50" cy="50" r="49" fill="url(#skybg2)"/>' +
+        '<g clip-path="url(#skyc2)">' + starField('custom' + state.secIdx, 170) + '<g transform="translate(0 14)">' + lines + stars + '</g></g>' +
+        '<text x="50" y="95" font-size="3" fill="#e5c158" fill-opacity=".75" text-anchor="middle" font-family="Cinzel,serif" letter-spacing=".5">' + esc(SECTORS[state.secIdx].short.toUpperCase()) + '</text>' +
+      '</svg>';
+    }
+    return '<svg viewBox="0 0 100 66" role="img" aria-label="Custom constellation diagram">' + lines + stars + '</svg>';
+  }
+
+  /* ---------- Binary pair sky map ---------- */
+  function binaryPlot() {
+    const b = BINARIES[state.binIdx], cn = coupleNames();
+    const wide = b.n === 'Mizar & Alcor';
+    const ax = wide ? 40 : 43, ay = wide ? 56 : 55, bx = wide ? 62 : 57, by = wide ? 40 : 45;
+    const mx = (ax + bx) / 2, my = (ay + by) / 2;
+    const rx = Math.hypot(bx - ax, by - ay) / 2 + 5;
+    return '<svg class="sky" viewBox="0 0 100 100" role="img" aria-label="Sky map of ' + esc(b.n) + ' with the twin stars highlighted">' +
+      '<defs><radialGradient id="skybg3" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#14224d"/><stop offset="1" stop-color="#040714"/></radialGradient>' +
+      '<radialGradient id="bg1"><stop offset="0" stop-color="#e5c158" stop-opacity=".8"/><stop offset="1" stop-color="#e5c158" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="bg2"><stop offset="0" stop-color="#bcd0ff" stop-opacity=".75"/><stop offset="1" stop-color="#bcd0ff" stop-opacity="0"/></radialGradient>' +
+      '<clipPath id="skyc3"><circle cx="50" cy="50" r="49"/></clipPath></defs>' +
+      '<circle cx="50" cy="50" r="49" fill="url(#skybg3)"/>' +
+      '<g clip-path="url(#skyc3)">' + starField(b.n, 160) +
+        '<g transform="rotate(-24 ' + mx + ' ' + my + ')"><ellipse cx="' + mx + '" cy="' + my + '" rx="' + (rx + 6) + '" ry="' + (rx * 0.62) + '" fill="none" stroke="#e5c158" stroke-opacity=".45" stroke-width=".4" stroke-dasharray="1.4 1.6"/></g>' +
+        '<line x1="' + ax + '" y1="' + ay + '" x2="' + bx + '" y2="' + by + '" stroke="#e5c158" stroke-opacity=".6" stroke-width=".4"/>' +
+        '<g><circle cx="' + ax + '" cy="' + ay + '" r="9" fill="url(#bg1)"/><circle cx="' + ax + '" cy="' + ay + '" r="2.8" fill="#f1d98a"/><path d="M' + ax + ' ' + (ay - 5.5) + 'v11M' + (ax - 5.5) + ' ' + ay + 'h11" stroke="#f1d98a" stroke-width=".3" stroke-opacity=".7"/>' +
+          '<text x="' + ax + '" y="' + (ay + 11) + '" font-size="4" fill="#f6efe0" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic">' + esc(cn.a) + '</text>' +
+          '<text x="' + ax + '" y="' + (ay + 15) + '" font-size="2.6" fill="#9aa0b4" text-anchor="middle" font-family="Inter,sans-serif">' + esc(b.a) + '</text></g>' +
+        '<g><circle cx="' + bx + '" cy="' + by + '" r="7.5" fill="url(#bg2)"/><circle cx="' + bx + '" cy="' + by + '" r="2.2" fill="#dfe8ff"/><path d="M' + bx + ' ' + (by - 4.5) + 'v9M' + (bx - 4.5) + ' ' + by + 'h9" stroke="#dfe8ff" stroke-width=".3" stroke-opacity=".7"/>' +
+          '<text x="' + bx + '" y="' + (by - 8) + '" font-size="4" fill="#f6efe0" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic">' + esc(cn.b) + '</text>' +
+          '<text x="' + bx + '" y="' + (by - 12) + '" font-size="2.6" fill="#9aa0b4" text-anchor="middle" font-family="Inter,sans-serif">' + esc(b.b) + '</text></g>' +
+      '</g>' +
+      '<text x="50" y="95" font-size="3" fill="#e5c158" fill-opacity=".75" text-anchor="middle" font-family="Cinzel,serif" letter-spacing=".5">' + esc(b.n.toUpperCase() + ' · ' + b.c.toUpperCase()) + '</text>' +
+    '</svg>';
   }
 
   /* ---------- Dedication page (QR modal) ---------- */
@@ -225,25 +374,40 @@
   }
 
   function renderDedication() {
-    const name = fName.value.trim() || 'Your Recipient';
+    const mode = state.mode;
     const note = fNote.value.trim();
-    const isStar = state.mode === 'star';
-    let place, coords;
-    if (isStar) {
-      const s = currentStar();
-      place = s.n + ' · Constellation ' + fConst.value;
-      coords = [['Right Asc.', s.ra], ['Declination', s.dec], ['Magnitude', s.mag.toFixed(2)]];
+    let place, coords, lead, map, heading = recipientLabel();
+    if (mode === 'star') {
+      const st = currentStar();
+      lead = 'A star dedicated to';
+      place = st.n + ' · Constellation ' + fConst.value;
+      coords = [['Right Asc.', st.ra], ['Declination', st.dec], ['Magnitude', st.mag.toFixed(2)]];
+      map = skyPlot();
+    } else if (mode === 'couple') {
+      const b = BINARIES[state.binIdx];
+      lead = 'A binary star pair dedicated to';
+      place = b.n + ' · Constellation ' + b.c;
+      coords = [['Right Asc.', b.ra], ['Declination', b.dec], ['Separation', b.sep]];
+      map = binaryPlot();
+    } else if (mode === 'custom') {
+      const sec = SECTORS[state.secIdx];
+      lead = 'A constellation named';
+      place = 'Charted in ' + sec.short + ' · ' + sec.c;
+      coords = [['Center R.A.', sec.ra], ['Center Dec.', sec.dec], ['Stars', String(customStarNames().filter(Boolean).length || 5)]];
+      map = constellationSvg(customStarNames(), { dark: true });
     } else {
       const mo = currentMoon();
+      lead = 'A lunar acre dedicated to';
       place = mo.plot + ' · ' + mo.region;
       coords = [['Latitude', fmtLat(mo.lat)], ['Longitude', fmtLon(mo.lon)], ['Plot', mo.plot]];
+      map = moonPlot();
     }
     $('#dedPage').innerHTML =
       '<p class="ded-brand">Celestial Registry</p>' +
-      '<p class="ded-for">' + (isStar ? 'A star dedicated to' : 'A lunar acre dedicated to') + '</p>' +
-      '<p class="ded-name">' + esc(name) + '</p>' +
+      '<p class="ded-for">' + lead + '</p>' +
+      '<p class="ded-name">' + esc(heading) + '</p>' +
       '<p class="ded-place">' + esc(place) + '</p>' +
-      (isStar ? skyPlot() : moonPlot()) +
+      map +
       '<dl class="ded-coords">' + coords.map(([k, v]) => '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>').join('') + '</dl>' +
       (note ? '<p class="ded-msg">“' + esc(note) + '”</p>' : '') +
       '<p class="ded-date">' + esc(fOcc.value) + ' · ' + esc(fmtDate(fDate.value)) + '</p>' +
@@ -254,12 +418,19 @@
   /* ---------- Checkout ---------- */
   function renderCheckout() {
     const p = PACKAGES[state.pkg];
-    const name = fName.value.trim() || 'Your Recipient';
-    const detail = state.mode === 'star' ? currentStar().n + ' · ' + fConst.value : currentMoon().plot + ' · ' + fRegion.value;
+    const name = recipientLabel();
+    const detailMap = {
+      star: () => currentStar().n + ' · ' + fConst.value,
+      couple: () => BINARIES[state.binIdx].n + ' · ' + BINARIES[state.binIdx].c,
+      custom: () => SECTORS[state.secIdx].short + ' · ' + SECTORS[state.secIdx].c,
+      moon: () => currentMoon().plot + ' · ' + fRegion.value,
+    };
+    const labelMap = { star: 'Star', couple: 'Binary pair', custom: 'Sky sector', moon: 'Lunar acre' };
+    const detail = detailMap[state.mode]();
     $('#coSummary').innerHTML =
       '<div class="co-row"><span>Package</span><b>' + esc(p.name) + '</b></div>' +
-      '<div class="co-row"><span>Dedicated to</span><b>' + esc(name) + '</b></div>' +
-      '<div class="co-row"><span>' + (state.mode === 'star' ? 'Star' : 'Lunar acre') + '</span><b>' + esc(detail) + '</b></div>' +
+      '<div class="co-row"><span>' + (state.mode === 'custom' ? 'Constellation' : 'Dedicated to') + '</span><b>' + esc(name) + '</b></div>' +
+      '<div class="co-row"><span>' + labelMap[state.mode] + '</span><b>' + esc(detail) + '</b></div>' +
       '<div class="co-row"><span>Registry ID</span><b>' + esc(state.regId) + '</b></div>' +
       '<div class="co-row total"><span>Total</span><b>$' + p.price + '.00</b></div>';
     const d = $('#coDemo'); d.textContent = 'Demo preview — no real payment is connected yet.'; d.classList.remove('ok');
@@ -273,7 +444,12 @@
     });
     $('#constWrap').classList.toggle('hidden', mode !== 'star');
     $('#regionWrap').classList.toggle('hidden', mode !== 'moon');
-    if (PACKAGES[state.pkg].mode !== mode) state.pkg = mode === 'star' ? 'star-digital' : 'moon-digital';
+    $('#binaryWrap').classList.toggle('hidden', mode !== 'couple');
+    $('#sectorWrap').classList.toggle('hidden', mode !== 'custom');
+    $('#nameWrap').classList.toggle('hidden', mode === 'couple' || mode === 'custom');
+    $('#coupleWrap').classList.toggle('hidden', mode !== 'couple');
+    $('#customWrap').classList.toggle('hidden', mode !== 'custom');
+    if (PACKAGES[state.pkg].mode !== mode) state.pkg = mode + '-digital';
     newRegId();
     renderPkgChoice();
     render();
@@ -281,11 +457,15 @@
 
   /* ---------- Events ---------- */
   document.querySelectorAll('.switch-btn').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
-  [fName, fOcc, fDate, fNote].forEach(el => el.addEventListener('input', render));
+  [fName, fFirst, fSecond, fCName, fOcc, fDate, fNote, ...starNameInputs].forEach(el => el.addEventListener('input', render));
+  fBinary.addEventListener('change', () => { state.binIdx = Math.max(0, BINARIES.findIndex(b => b.n === fBinary.value)); newRegId(); render(); });
+  fSector.addEventListener('change', () => { state.secIdx = Math.max(0, SECTORS.findIndex(b => b.n === fSector.value)); newRegId(); render(); });
   fConst.addEventListener('change', () => { newRegId(); render(); });
   fRegion.addEventListener('change', () => { newRegId(); render(); });
   $('#assignBtn').addEventListener('click', () => {
     if (state.mode === 'star') { const c = fConst.value; state.starIdx[c] = (state.starIdx[c] + 1) % STARS[c].length; }
+    else if (state.mode === 'couple') state.binIdx = (state.binIdx + 1) % BINARIES.length;
+    else if (state.mode === 'custom') { state.secIdx = (state.secIdx + 1) % SECTORS.length; state.shapeIdx = (state.shapeIdx + 1) % SHAPES.length; }
     else state.moonPlot++;
     newRegId(); render();
   });

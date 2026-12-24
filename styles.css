@@ -263,3 +263,18 @@ body.locked{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
 }
+
+/* ---------- Four gift modes ---------- */
+.switch{grid-template-columns:1fr 1fr;border-radius:18px}
+.switch-btn{border-radius:13px;padding:11px 6px}
+.star-names{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.star-names .star-name:last-child{grid-column:1 / -1}
+.star-names input{width:100%;min-width:0;background:rgba(6,10,23,.75);border:1px solid var(--line-soft);border-radius:10px;padding:12px 14px;font-size:16px;color:var(--ivory);outline:none}
+.star-names input:focus{border-color:rgba(229,193,88,.6);box-shadow:0 0 0 3px rgba(229,193,88,.12)}
+.cert-name .amp{font-style:italic;color:#a8852f;font-size:.8em;padding:0 .05em}
+.cert-name-long{font-size:clamp(28px,8.6vw,40px)}
+.cert-diagram{margin:4px auto 2px;max-width:300px}
+.cert-diagram svg{width:100%;height:auto;display:block}
+.cert-stars{list-style:none;padding:0;margin:2px auto 10px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;max-width:330px}
+.cert-stars li{font-family:var(--display);font-size:15px;color:#3d3522;display:inline-flex;align-items:center;gap:5px;overflow-wrap:anywhere}
+.cert-stars li span{font-family:var(--sans);font-size:8px;color:#8a6c22;border:1px solid rgba(184,150,62,.6);border-radius:50%;width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center;flex:none}
