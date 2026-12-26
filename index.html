@@ -49,7 +49,7 @@
       <ul class="props">
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M14 3v4h4M9.5 12h6M9.5 15.5h6M9.5 8.5h2" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
-          <span><strong>Instant PDF Certificate</strong>Ready to print or send the moment you order</span>
+          <span><strong>Instant PDF Certificate</strong>Ready to save or send the moment you order</span>
         </li>
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M14 14h3v3h-3zM18 18h2v2h-2zM14 19h2M19 14h1" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
@@ -102,14 +102,14 @@
             <button class="btn btn-outline btn-block" data-pick="star-digital">Choose Digital</button>
           </div>
           <div class="pkg pkg-featured">
-            <span class="tag">Most Gifted</span>
-            <div class="pkg-top"><h4>Framed Print + Digital</h4><span class="price">$59</span></div>
+            <span class="tag">Most Personal</span>
+            <div class="pkg-top"><h4>Visible From Home</h4><span class="price">$59</span></div>
             <ul>
               <li>Everything in Digital Keepsake</li>
-              <li>Premium framed certificate print</li>
-              <li>Ready to hang or gift</li>
+              <li>A bright star chosen to be visible from their home</li>
+              <li>Viewing guide: highest point, direction &amp; best months</li>
             </ul>
-            <button class="btn btn-gold btn-block" data-pick="star-framed">Choose Framed</button>
+            <button class="btn btn-gold btn-block" data-pick="star-home">Choose Visible From Home</button>
           </div>
         </div>
       </article>
@@ -130,14 +130,15 @@
             </ul>
             <button class="btn btn-outline btn-block" data-pick="couple-digital">Choose Digital</button>
           </div>
-          <div class="pkg">
-            <div class="pkg-top"><h4>Framed Print + Digital</h4><span class="price">$89</span></div>
+          <div class="pkg pkg-featured">
+            <span class="tag">Most Personal</span>
+            <div class="pkg-top"><h4>Visible From Home</h4><span class="price">$89</span></div>
             <ul>
               <li>Everything in Digital Keepsake</li>
-              <li>Premium framed certificate print</li>
-              <li>Ready to hang or gift</li>
+              <li>A binary pair chosen to be visible from their home</li>
+              <li>Viewing guide: highest point, direction &amp; best months</li>
             </ul>
-            <button class="btn btn-outline btn-block" data-pick="couple-framed">Choose Framed</button>
+            <button class="btn btn-gold btn-block" data-pick="couple-home">Choose Visible From Home</button>
           </div>
         </div>
       </article>
@@ -160,13 +161,13 @@
           </div>
           <div class="pkg pkg-featured">
             <span class="tag">Ultimate Gift</span>
-            <div class="pkg-top"><h4>Framed Print + Digital</h4><span class="price">$129</span></div>
+            <div class="pkg-top"><h4>Visible From Home</h4><span class="price">$129</span></div>
             <ul>
               <li>Everything in Digital Keepsake</li>
-              <li>Premium framed certificate print</li>
-              <li>Ready to hang or gift</li>
+              <li>Your constellation placed in a star field visible from their home</li>
+              <li>Viewing guide: highest point, direction &amp; best months</li>
             </ul>
-            <button class="btn btn-gold btn-block" data-pick="custom-framed">Choose Framed</button>
+            <button class="btn btn-gold btn-block" data-pick="custom-home">Choose Visible From Home</button>
           </div>
         </div>
       </article>
@@ -186,15 +187,6 @@
               <li>Lunar latitude &amp; longitude</li>
             </ul>
             <button class="btn btn-outline btn-block" data-pick="moon-digital">Choose Digital</button>
-          </div>
-          <div class="pkg">
-            <div class="pkg-top"><h4>Framed Print + Digital</h4><span class="price">$55</span></div>
-            <ul>
-              <li>Everything in Digital Deed</li>
-              <li>Premium framed deed print</li>
-              <li>Ready to hang or gift</li>
-            </ul>
-            <button class="btn btn-outline btn-block" data-pick="moon-framed">Choose Framed</button>
           </div>
         </div>
       </article>
@@ -330,6 +322,23 @@
           <textarea id="fNote" rows="3" maxlength="140">To the one who lights up every night of my life. Forever yours, under the same stars.</textarea>
         </label>
 
+        <div class="home-finder" id="homeFinder">
+          <div class="home-finder-head">
+            <p class="home-kicker">Find a Star Above Your Home</p>
+            <p class="home-sub" id="homeSub">Enter an address, city, or ZIP to see a bright star that is visible from there. Your location is used only in your browser and is never stored.</p>
+          </div>
+          <div class="home-row">
+            <label class="field home-field">
+              <span>Address, City, or ZIP</span>
+              <input type="text" id="fHome" maxlength="80" placeholder="e.g. Springfield, KY 40069" autocomplete="off">
+            </label>
+            <button type="button" class="btn btn-gold" id="homeBtn">Find Star</button>
+          </div>
+          <p class="home-status" id="homeStatus" role="status"></p>
+          <div class="home-result hidden" id="homeResult"></div>
+          <button type="button" class="btn btn-outline btn-sm hidden" id="homeUpgrade">Use Visible From Home</button>
+        </div>
+
         <fieldset class="field pkg-field">
           <legend>Package</legend>
           <div class="pkg-choice" id="pkgChoice"></div>
@@ -394,7 +403,7 @@
     <ol class="steps">
       <li><span class="step-num">01</span><h3>Personalize</h3><p>Choose a star or a lunar acre, add their name, the date, and a short dedication.</p></li>
       <li><span class="step-num">02</span><h3>Receive Instantly</h3><p>Your certificate PDF and QR dedication page are created right away and sent to your email.</p></li>
-      <li><span class="step-num">03</span><h3>Gift the Moment</h3><p>Print it, frame it, or send it digitally — they scan the QR code to see their place in the sky.</p></li>
+      <li><span class="step-num">03</span><h3>Gift the Moment</h3><p>Save it, share it, or send it digitally — they scan the QR code to see their place in the sky.</p></li>
     </ol>
   </section>
 
@@ -411,7 +420,7 @@
       </details>
       <details>
         <summary>How fast do I get it?</summary>
-        <p>Digital certificates and dedication pages are delivered instantly by email after checkout. Framed prints are produced and shipped after your order, and your digital files still arrive right away.</p>
+        <p>Digital certificates and dedication pages are delivered by email after checkout.</p>
       </details>
       <details>
         <summary>Is this legal ownership?</summary>

@@ -67,33 +67,121 @@
   };
   // Real binary / double star systems (J2000 coordinates of the primary)
   const BINARIES = [
-    { n: 'Albireo AB',      c: 'Cygnus',          ra: '19h 30m 43.3s', dec: '+27° 57′ 35″', a: 'Albireo A', b: 'Albireo B', sep: '34″' },
-    { n: 'Mizar & Alcor',   c: 'Ursa Major',      ra: '13h 23m 55.5s', dec: '+54° 55′ 31″', a: 'Mizar',     b: 'Alcor',     sep: '12′' },
-    { n: 'Castor AB',       c: 'Gemini',          ra: '07h 34m 36.0s', dec: '+31° 53′ 18″', a: 'Castor A',  b: 'Castor B',  sep: '5″' },
-    { n: 'Cor Caroli AB',   c: 'Canes Venatici',  ra: '12h 56m 01.7s', dec: '+38° 19′ 06″', a: 'Cor Caroli A', b: 'Cor Caroli B', sep: '19″' },
-    { n: 'Gamma Arietis',   c: 'Aries',           ra: '01h 53m 31.8s', dec: '+19° 17′ 37″', a: 'γ¹ Arietis', b: 'γ² Arietis', sep: '8″' },
+    { n: 'Albireo AB',      c: 'Cygnus',          ra: '19h 30m 43.3s', dec: '+27° 57′ 35″', a: 'Albireo A', b: 'Albireo B', sep: '34″', raH: 19.5120, decD: 27.9597, code: 'ALBIREO' },
+    { n: 'Mizar & Alcor',   c: 'Ursa Major',      ra: '13h 23m 55.5s', dec: '+54° 55′ 31″', a: 'Mizar',     b: 'Alcor',     sep: '12′', raH: 13.3987, decD: 54.9254, code: 'MIZAR' },
+    { n: 'Castor AB',       c: 'Gemini',          ra: '07h 34m 36.0s', dec: '+31° 53′ 18″', a: 'Castor A',  b: 'Castor B',  sep: '5″', raH: 7.5767, decD: 31.8883, code: 'CASTOR' },
+    { n: 'Cor Caroli AB',   c: 'Canes Venatici',  ra: '12h 56m 01.7s', dec: '+38° 19′ 06″', a: 'Cor Caroli A', b: 'Cor Caroli B', sep: '19″', raH: 12.9338, decD: 38.3184, code: 'CORCAROLI' },
+    { n: 'Gamma Arietis',   c: 'Aries',           ra: '01h 53m 31.8s', dec: '+19° 17′ 37″', a: 'γ¹ Arietis', b: 'γ² Arietis', sep: '8″', raH: 1.8922, decD: 19.2936, code: 'GAMMAARIETIS' },
   ];
   // Real open clusters / sky sectors (J2000 center coordinates)
   const SECTORS = [
-    { n: 'Pleiades (M45) · Taurus',            short: 'Pleiades (M45)',        c: 'Taurus',          ra: '03h 47m 24s', dec: '+24° 07′ 00″' },
-    { n: 'Hyades · Taurus',                    short: 'Hyades',                c: 'Taurus',          ra: '04h 27m 00s', dec: '+15° 52′ 00″' },
-    { n: 'Beehive Cluster (M44) · Cancer',     short: 'Beehive Cluster (M44)', c: 'Cancer',          ra: '08h 40m 24s', dec: '+19° 40′ 00″' },
-    { n: 'Coma Star Cluster · Coma Berenices', short: 'Coma Star Cluster',     c: 'Coma Berenices',  ra: '12h 25m 06s', dec: '+25° 51′ 00″' },
-    { n: 'Alpha Persei Cluster · Perseus',     short: 'Alpha Persei Cluster',  c: 'Perseus',         ra: '03h 24m 19s', dec: '+49° 51′ 40″' },
+    { n: 'Pleiades (M45) · Taurus',            short: 'Pleiades (M45)',        c: 'Taurus',          ra: '03h 47m 24s', dec: '+24° 07′ 00″', raH: 3.7900, decD: 24.1167, code: 'PLEIADES' },
+    { n: 'Hyades · Taurus',                    short: 'Hyades',                c: 'Taurus',          ra: '04h 27m 00s', dec: '+15° 52′ 00″', raH: 4.4500, decD: 15.8667, code: 'HYADES' },
+    { n: 'Beehive Cluster (M44) · Cancer',     short: 'Beehive Cluster (M44)', c: 'Cancer',          ra: '08h 40m 24s', dec: '+19° 40′ 00″', raH: 8.6733, decD: 19.6667, code: 'BEEHIVE' },
+    { n: 'Coma Star Cluster · Coma Berenices', short: 'Coma Star Cluster',     c: 'Coma Berenices',  ra: '12h 25m 06s', dec: '+25° 51′ 00″', raH: 12.4183, decD: 25.8500, code: 'COMACLUSTER' },
+    { n: 'Alpha Persei Cluster · Perseus',     short: 'Alpha Persei Cluster',  c: 'Perseus',         ra: '03h 24m 19s', dec: '+49° 51′ 40″', raH: 3.4053, decD: 49.8611, code: 'ALPHAPER' },
   ];
+
+  /* ---------- Bright-star catalog for "Visible From Home" (J2000, approx.) ---------- */
+  // code, name, constellation, RA (hours), Dec (degrees), visual magnitude
+  const BRIGHT = [
+    ['SIRIUS','Sirius','Canis Major',6.7525,-16.7161,-1.46],
+    ['CANOPUS','Canopus','Carina',6.3992,-52.6957,-0.74],
+    ['ARCTURUS','Arcturus','Boötes',14.2610,19.1824,-0.05],
+    ['VEGA','Vega','Lyra',18.6156,38.7837,0.03],
+    ['CAPELLA','Capella','Auriga',5.2782,45.9980,0.08],
+    ['RIGEL','Rigel','Orion',5.2423,-8.2016,0.13],
+    ['PROCYON','Procyon','Canis Minor',7.6550,5.2250,0.34],
+    ['ACHERNAR','Achernar','Eridanus',1.6286,-57.2368,0.46],
+    ['BETELGEUSE','Betelgeuse','Orion',5.9195,7.4071,0.50],
+    ['HADAR','Hadar','Centaurus',14.0637,-60.3730,0.61],
+    ['ALTAIR','Altair','Aquila',19.8464,8.8683,0.76],
+    ['ACRUX','Acrux','Crux',12.4433,-63.0991,0.76],
+    ['ALDEBARAN','Aldebaran','Taurus',4.5987,16.5093,0.85],
+    ['SPICA','Spica','Virgo',13.4199,-11.1613,0.97],
+    ['ANTARES','Antares','Scorpius',16.4901,-26.4319,1.06],
+    ['POLLUX','Pollux','Gemini',7.7553,28.0262,1.14],
+    ['FOMALHAUT','Fomalhaut','Piscis Austrinus',22.9608,-29.6222,1.16],
+    ['DENEB','Deneb','Cygnus',20.6905,45.2803,1.25],
+    ['MIMOSA','Mimosa','Crux',12.7953,-59.6888,1.25],
+    ['REGULUS','Regulus','Leo',10.1395,11.9672,1.35],
+    ['ADHARA','Adhara','Canis Major',6.9771,-28.9721,1.50],
+    ['CASTOR','Castor','Gemini',7.5767,31.8883,1.58],
+    ['SHAULA','Shaula','Scorpius',17.5601,-37.1038,1.62],
+    ['BELLATRIX','Bellatrix','Orion',5.4189,6.3497,1.64],
+    ['ELNATH','Elnath','Taurus',5.4382,28.6075,1.65],
+    ['MIAPLACIDUS','Miaplacidus','Carina',9.2200,-69.7172,1.67],
+    ['ALNILAM','Alnilam','Orion',5.6036,-1.2019,1.69],
+    ['ALNAIR','Alnair','Grus',22.1372,-46.9610,1.73],
+    ['ALNITAK','Alnitak','Orion',5.6793,-1.9426,1.74],
+    ['ALIOTH','Alioth','Ursa Major',12.9005,55.9598,1.76],
+    ['DUBHE','Dubhe','Ursa Major',11.0621,61.7510,1.81],
+    ['MIRFAK','Mirfak','Perseus',3.4054,49.8612,1.79],
+    ['WEZEN','Wezen','Canis Major',7.1399,-26.3932,1.83],
+    ['REGOR','Regor','Vela',8.1589,-47.3366,1.83],
+    ['ALKAID','Alkaid','Ursa Major',13.7923,49.3133,1.85],
+    ['SARGA','Sargas','Scorpius',17.6219,-42.9978,1.86],
+    ['AVIOR','Avior','Carina',8.3752,-59.5095,1.86],
+    ['MENKALINAN','Menkalinan','Auriga',5.9921,44.9474,1.90],
+    ['ATRIA','Atria','Triangulum Australe',16.8111,-69.0277,1.91],
+    ['ALHENA','Alhena','Gemini',6.6285,16.3993,1.93],
+    ['PEACOCK','Peacock','Pavo',20.4275,-56.7351,1.94],
+    ['POLARIS','Polaris','Ursa Minor',2.5303,89.2641,1.98],
+    ['MIRZAM','Mirzam','Canis Major',6.3783,-17.9559,1.98],
+    ['ALPHARD','Alphard','Hydra',9.4598,-8.6586,1.99],
+    ['HAMAL','Hamal','Aries',2.1196,23.4624,2.01],
+    ['DIPHDA','Diphda','Cetus',0.7265,-17.9866,2.04],
+    ['NUNKI','Nunki','Sagittarius',18.9211,-26.2967,2.05],
+    ['MENKENT','Menkent','Centaurus',14.1114,-36.3700,2.06],
+    ['ALDERAMIN','Alderamin','Cepheus',21.3097,62.5856,2.45],
+    ['ALPHERATZ','Alpheratz','Andromeda',0.1398,29.0904,2.07],
+    ['MIRACH','Mirach','Andromeda',1.1622,35.6206,2.07],
+    ['KOCHAB','Kochab','Ursa Minor',14.8451,74.1555,2.07],
+    ['RASALHAGUE','Rasalhague','Ophiuchus',17.5822,12.5600,2.08],
+    ['ALGOL','Algol','Perseus',3.1361,40.9556,2.09],
+    ['ALMACH','Almach','Andromeda',2.0649,42.3297,2.10],
+    ['DENEBOLA','Denebola','Leo',11.8177,14.5721,2.14],
+    ['NAOS','Naos','Puppis',8.0597,-40.0031,2.21],
+    ['ALHALE','Muhlifain','Centaurus',12.6919,-48.9599,2.20],
+    ['MIZAR','Mizar','Ursa Major',13.3987,54.9254,2.23],
+    ['SADR','Sadr','Cygnus',20.3705,40.2567,2.23],
+    ['SCHEDAR','Schedar','Cassiopeia',0.6751,56.5373,2.24],
+    ['ELTANIN','Eltanin','Draco',17.9434,51.4889,2.24],
+    ['KAUSAUSTRALIS','Kaus Australis','Sagittarius',18.4029,-34.3846,1.79],
+    ['ALPHACCA','Alphecca','Corona Borealis',15.5781,26.7147,2.22],
+    ['ENIF','Enif','Pegasus',21.7364,9.8750,2.38],
+    ['SCHEAT','Scheat','Pegasus',23.0629,28.0828,2.44],
+    ['MARKAB','Markab','Pegasus',23.0793,15.2053,2.49],
+    ['SABIK','Sabik','Ophiuchus',17.1729,-15.7249,2.43],
+    ['GIENAH','Gienah','Cygnus',20.7702,33.9703,2.48],
+    ['ALJANAH','Aljanah','Corvus',12.2634,-17.5419,2.58],
+    ['ZUBENESCHAMALI','Zubeneschamali','Libra',15.2834,-9.3829,2.61],
+    ['UNUKALHAI','Unukalhai','Serpens',15.7378,6.4256,2.63],
+    ['ALBIREO','Albireo','Cygnus',19.5120,27.9597,3.05],
+    ['CORCAROLI','Cor Caroli','Canes Venatici',12.9338,38.3184,2.89],
+    ['IZAR','Izar','Boötes',14.7498,27.0742,2.35],
+    ['MIRAK','Muphrid','Boötes',13.9114,18.3977,2.68],
+    ['CAPH','Caph','Cassiopeia',0.1529,59.1498,2.28],
+    ['ALCYONE','Alcyone','Taurus',3.7914,24.1051,2.85],
+    ['THUBAN','Thuban','Draco',14.0732,64.3758,3.67],
+    ['DENEBKAITOS','Deneb Kaitos', 'Cetus',0.7265,-17.9866,2.04],
+    ['ACAMAR','Acamar','Eridanus',2.9710,-40.3047,2.88],
+    ['ANKAA','Ankaa','Phoenix',0.4381,-42.3061,2.40],
+    ['ATR','Atria2','x',0,0,9],
+  ].filter(s => s[5] <= 4.5 && s[0] !== 'ATR' && s[0] !== 'DENEBKAITOS' && s[0] !== 'ALHALE').map(([code, n, c, raH, decD, mag]) => ({ code, n, c, raH, decD, mag }));
+
   const PACKAGES = {
     'star-digital': { mode: 'star', name: 'Single Star — Digital Keepsake', price: 29, pay: 'https://buy.stripe.com/00w5kFgI02LJ0ko44Y5J601' },
-    'star-framed':  { mode: 'star', name: 'Single Star — Framed Print + Digital', price: 59, pay: 'https://buy.stripe.com/aFa14pfDWaeb5EIbxq5J602' },
+    'star-home':    { mode: 'star', name: 'Single Star — Visible From Home', price: 59, pay: 'https://buy.stripe.com/8x25kF77qaeb1osdFy5J609', home: true },
     'couple-digital': { mode: 'couple', name: 'Couples Binary Star — Digital Keepsake', price: 49, pay: 'https://buy.stripe.com/cNi9AV3Ve8637MQ30U5J603' },
-    'couple-framed':  { mode: 'couple', name: 'Couples Binary Star — Framed Print + Digital', price: 89, pay: 'https://buy.stripe.com/5kQ6oJfDWdqnd7adFy5J604' },
+    'couple-home':    { mode: 'couple', name: 'Couples Binary Star — Visible From Home', price: 89, pay: 'https://buy.stripe.com/6oU5kF77q2LJ5EI8le5J60a', home: true },
     'custom-digital': { mode: 'custom', name: 'Custom Constellation — Digital Keepsake', price: 79, pay: 'https://buy.stripe.com/00w6oJajC3PN3wA7ha5J605' },
-    'custom-framed':  { mode: 'custom', name: 'Custom Constellation — Framed Print + Digital', price: 129, pay: 'https://buy.stripe.com/dRm28tfDWbifaZ2fNG5J606' },
+    'custom-home':    { mode: 'custom', name: 'Custom Constellation — Visible From Home', price: 129, pay: 'https://buy.stripe.com/00w3cxdvOcmj9UY7ha5J60b', home: true },
     'moon-digital': { mode: 'moon', name: 'Lunar Keepsake Acre — Digital Deed & Moon Map', price: 25, pay: 'https://buy.stripe.com/9B628t1N60DB8QUfNG5J607' },
-    'moon-framed':  { mode: 'moon', name: 'Lunar Keepsake Acre — Framed Print + Digital', price: 55, pay: 'https://buy.stripe.com/9B6dRbcrK863aZ2dFy5J608' },
   };
 
   /* ---------- State ---------- */
-  const state = { mode: 'star', starIdx: { }, moonPlot: 1, binIdx: 0, secIdx: 0, shapeIdx: 0, pkg: 'star-digital', regId: '' };
+  const state = { mode: 'star', starIdx: { }, moonPlot: 1, binIdx: 0, secIdx: 0, shapeIdx: 0, pkg: 'star-digital', regId: '', home: null, homeIdx: 0, starCode: '' };
   Object.keys(STARS).forEach(c => state.starIdx[c] = 0);
 
   const $ = s => document.querySelector(s);
@@ -176,6 +264,316 @@
       '<button type="button" class="pkg-opt' + (state.pkg === k ? ' active' : '') + '" data-pkg="' + k + '"><span>' + esc(p.name.split(' — ')[1]) + '</span><b>$' + p.price + '</b></button>').join('');
   }
 
+
+  /* ---------- Visible From Home ---------- */
+  const RAD = Math.PI / 180;
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const STATES = { alabama:'AL', alaska:'AK', arizona:'AZ', arkansas:'AR', california:'CA', colorado:'CO', connecticut:'CT', delaware:'DE', florida:'FL', georgia:'GA', hawaii:'HI', idaho:'ID', illinois:'IL', indiana:'IN', iowa:'IA', kansas:'KS', kentucky:'KY', louisiana:'LA', maine:'ME', maryland:'MD', massachusetts:'MA', michigan:'MI', minnesota:'MN', mississippi:'MS', missouri:'MO', montana:'MT', nebraska:'NE', nevada:'NV', 'new hampshire':'NH', 'new jersey':'NJ', 'new mexico':'NM', 'new york':'NY', 'north carolina':'NC', 'north dakota':'ND', ohio:'OH', oklahoma:'OK', oregon:'OR', pennsylvania:'PA', 'rhode island':'RI', 'south carolina':'SC', 'south dakota':'SD', tennessee:'TN', texas:'TX', utah:'UT', vermont:'VT', virginia:'VA', washington:'WA', 'west virginia':'WV', wisconsin:'WI', wyoming:'WY', 'district of columbia':'DC' };
+  const ABBR = Object.fromEntries(Object.entries(STATES).map(([k, v]) => [v, k]));
+
+  function isHomePkg() { return !!(PACKAGES[state.pkg] && PACKAGES[state.pkg].home); }
+  function slugCode(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]+/g, '').slice(0, 24) || 'STAR'; }
+
+  function fmtRaH(h) {
+    let hh = Math.floor(h), m = Math.round((h - hh) * 60);
+    if (m === 60) { m = 0; hh = (hh + 1) % 24; }
+    return String(hh).padStart(2, '0') + 'h ' + String(m).padStart(2, '0') + 'm';
+  }
+  function fmtDecD(d) {
+    const sign = d < 0 ? '−' : '+';
+    const a = Math.abs(d);
+    let dd = Math.floor(a), m = Math.round((a - dd) * 60);
+    if (m === 60) { m = 0; dd += 1; }
+    return sign + String(dd).padStart(2, '0') + '° ' + String(m).padStart(2, '0') + '′';
+  }
+
+  function julianDate(date) { return date.getTime() / 86400000 + 2440587.5; }
+  function gmstHours(date) {
+    const jd = julianDate(date);
+    const T = (jd - 2451545.0) / 36525;
+    let gmst = 280.46061837 + 360.98564736629 * (jd - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    gmst = ((gmst % 360) + 360) % 360;
+    return gmst / 15;
+  }
+  function lstHours(date, lon) { return ((gmstHours(date) + lon / 15) % 24 + 24) % 24; }
+
+  function altAz(lat, dec, haHours) {
+    const ha = haHours * 15 * RAD, phi = lat * RAD, d = dec * RAD;
+    const sinAlt = Math.sin(phi) * Math.sin(d) + Math.cos(phi) * Math.cos(d) * Math.cos(ha);
+    const alt = Math.asin(Math.max(-1, Math.min(1, sinAlt))) / RAD;
+    const cosAlt = Math.cos(alt * RAD);
+    let az = 0;
+    if (cosAlt > 1e-6) {
+      const cosAz = (Math.sin(d) - Math.sin(alt * RAD) * Math.sin(phi)) / (cosAlt * Math.cos(phi));
+      az = Math.acos(Math.max(-1, Math.min(1, cosAz))) / RAD;
+      if (Math.sin(ha) > 0) az = 360 - az;
+    }
+    return { alt, az };
+  }
+  function compass(az) {
+    const dirs = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'];
+    return dirs[Math.round(az / 45) % 8];
+  }
+  function maxAltitude(lat, dec) { return 90 - Math.abs(lat - dec); }
+
+  function zonedParts(date, tz) {
+    const parts = new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(date);
+    const o = {};
+    for (const p of parts) if (p.type !== 'literal') o[p.type] = Number(p.value);
+    return o;
+  }
+  function zonedLocalToUtc(y, m, d, hh, tz) {
+    let utc = Date.UTC(y, m - 1, d, hh, 0);
+    for (let i = 0; i < 4; i++) {
+      const p = zonedParts(new Date(utc), tz);
+      const asUTC = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute);
+      utc += Date.UTC(y, m - 1, d, hh, 0) - asUTC;
+    }
+    return new Date(utc);
+  }
+  function ninePm(tz, y, m, d) { return zonedLocalToUtc(y, m, d, 21, tz); }
+
+  function viewingMonths(lat, lon, dec, raH, tz) {
+    const now = new Date();
+    const year = zonedParts(now, tz).year;
+    const good = [];
+    for (let m = 1; m <= 12; m++) {
+      const when = ninePm(tz, year, m, 15);
+      const ha = ((lstHours(when, lon) - raH + 36) % 24) - 12;
+      const { alt } = altAz(lat, dec, ha);
+      if (alt >= 25) good.push(m);
+    }
+    if (!good.length) return 'Best seen when it is high in the sky; it stays low around 9 PM this year';
+    // merge consecutive months, wrapping December to January
+    const set = new Set(good);
+    if (good.length === 12) return 'Visible around 9 PM in every month';
+    const ranges = [];
+    for (let m = 1; m <= 12; m++) {
+      if (!set.has(m) || set.has(m === 1 ? 12 : m - 1)) continue;
+      let end = m;
+      while (set.has(end === 12 ? 1 : end + 1) && (end === 12 ? 1 : end + 1) !== m) end = end === 12 ? 1 : end + 1;
+      ranges.push(m === end ? MONTHS[m - 1] : MONTHS[m - 1] + '–' + MONTHS[end - 1]);
+    }
+    return ranges.join(', ');
+  }
+
+  function describeSky(obj, place) {
+    const lat = place.lat, lon = place.lon, tz = place.tz || 'America/New_York';
+    const now = new Date();
+    const p = zonedParts(now, tz);
+    const when = ninePm(tz, p.year, p.month, p.day);
+    const ha = ((lstHours(when, lon) - obj.raH + 36) % 24) - 12;
+    const pos = altAz(lat, obj.decD, ha);
+    const maxAlt = maxAltitude(lat, obj.decD);
+    const circumpolar = obj.decD >= 90 - lat || obj.decD <= -90 - lat ? (lat >= 0 ? obj.decD >= 90 - lat : obj.decD <= -90 - lat) : false;
+    return {
+      maxAlt,
+      altNow: pos.alt,
+      dirNow: compass(pos.az),
+      aboveNow: pos.alt >= 10,
+      circumpolar,
+      months: viewingMonths(lat, lon, obj.decD, obj.raH, tz),
+      transitDir: obj.decD > lat ? 'north' : 'south',
+    };
+  }
+
+  function candidatesFor(mode, place) {
+    let list;
+    if (mode === 'couple') list = BINARIES.map((b, i) => ({ ...b, idx: i, label: b.n, kind: 'binary' }));
+    else if (mode === 'custom') list = SECTORS.map((s, i) => ({ ...s, idx: i, label: s.short, kind: 'sector' }));
+    else list = BRIGHT.map((s, i) => ({ ...s, idx: i, label: s.n, kind: 'star' }));
+    const scored = list.map(o => {
+      const sky = describeSky(o, place);
+      return { o, sky };
+    }).filter(x => x.sky.maxAlt >= 30 && (place.lat >= 0 ? x.o.decD > place.lat - 90 : x.o.decD < place.lat + 90));
+    scored.sort((a, b) => {
+      const aUp = a.sky.altNow >= 20 ? 1 : 0, bUp = b.sky.altNow >= 20 ? 1 : 0;
+      if (aUp !== bUp) return bUp - aUp;
+      const am = a.o.mag == null ? 2.5 : a.o.mag, bm = b.o.mag == null ? 2.5 : b.o.mag;
+      if (aUp && bUp) return (b.sky.altNow - a.sky.altNow) * 0.15 + (am - bm);
+      return (b.sky.maxAlt - a.sky.maxAlt) * 0.05 + (am - bm);
+    });
+    return scored;
+  }
+
+  function currentHomePick() {
+    if (!state.home || !state.home.cands || !state.home.cands.length) return null;
+    return state.home.cands[state.homeIdx % state.home.cands.length];
+  }
+
+  function applyHomePick() {
+    const pick = currentHomePick();
+    if (!pick || !isHomePkg()) return;
+    if (state.mode === 'star') {
+      // keep constellation dropdown in sync when the chosen star is one of the mapped constellations
+    } else if (state.mode === 'couple') {
+      state.binIdx = pick.o.idx;
+    } else if (state.mode === 'custom') {
+      state.secIdx = pick.o.idx;
+    }
+  }
+
+  function placeLabel(place) { return place.label; }
+
+  function homeLine(pick) {
+    if (!pick) return '';
+    return 'Visible from ' + state.home.label;
+  }
+
+  function renderHomeResult() {
+    const box = $('#homeResult'), status = $('#homeStatus'), up = $('#homeUpgrade');
+    const finder = $('#homeFinder');
+    finder.classList.toggle('hidden', state.mode === 'moon');
+    finder.classList.toggle('is-active', isHomePkg());
+    if (state.mode === 'moon') return;
+    const pick = currentHomePick();
+    if (!pick) {
+      box.classList.add('hidden');
+      up.classList.add('hidden');
+      return;
+    }
+    const sky = pick.sky;
+    const where = sky.aboveNow
+      ? 'Around 9 PM local time today it is about ' + Math.round(sky.altNow) + '° above the horizon, looking ' + sky.dirNow + '.'
+      : 'Around 9 PM local time today it is below or very near the horizon. It climbs highest toward the ' + sky.transitDir + '.';
+    const polar = sky.circumpolar ? ' It never sets from this latitude.' : '';
+    box.classList.remove('hidden');
+    box.innerHTML =
+      '<p class="home-place">Visible from <strong>' + esc(state.home.label) + '</strong></p>' +
+      '<p class="home-star">' + esc(pick.o.label) + ' <span>· ' + esc(pick.o.c) + '</span></p>' +
+      '<dl class="home-facts">' +
+        '<div><dt>Highest point</dt><dd>' + Math.round(sky.maxAlt) + '° above the horizon</dd></div>' +
+        '<div><dt>Best months</dt><dd>' + esc(sky.months) + '</dd></div>' +
+        '<div><dt>Tonight</dt><dd>' + esc(where + polar) + '</dd></div>' +
+      '</dl>' +
+      (isHomePkg() ? '<p class="home-applied">This ' + (state.mode === 'couple' ? 'binary pair' : state.mode === 'custom' ? 'star field' : 'star') + ' is on the certificate.</p>'
+                   : '<p class="home-applied">Preview only. Choose Visible From Home to put it on the certificate.</p>');
+    up.classList.toggle('hidden', isHomePkg() || state.mode === 'moon');
+  }
+
+  let lastGeoAt = 0;
+  async function geoSearch(name) {
+    const wait = Math.max(0, 1100 - (Date.now() - lastGeoAt));
+    if (wait) await new Promise(r => setTimeout(r, wait));
+    lastGeoAt = Date.now();
+    const url = 'https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(name) + '&count=20&language=en&format=json';
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('geocode ' + res.status);
+    const data = await res.json();
+    return data.results || [];
+  }
+
+  function parsePlaceQuery(raw) {
+    const q = raw.trim().replace(/\s+/g, ' ');
+    const zip = (q.match(/\b(\d{5})(?:-\d{4})?\b/) || [])[1] || '';
+    let stateName = '';
+    const abbrMatch = q.match(/\b([A-Z]{2})\b/);
+    if (abbrMatch && ABBR[abbrMatch[1]]) stateName = ABBR[abbrMatch[1]];
+    if (!stateName) {
+      const low = q.toLowerCase();
+      for (const name of Object.keys(STATES).sort((a, b) => b.length - a.length)) {
+        if (new RegExp('\\b' + name + '\\b').test(low)) { stateName = name; break; }
+      }
+    }
+    let city = q.replace(/\b\d{5}(?:-\d{4})?\b/g, ' ');
+    if (stateName) {
+      const ab = STATES[stateName].toLowerCase();
+      city = city.replace(new RegExp('\\b' + ab + '\\b', 'ig'), ' ').replace(new RegExp('\\b' + stateName + '\\b', 'ig'), ' ');
+    }
+    city = city.replace(/,/g, ' ').replace(/\b(usa|us|united states)\b/ig, ' ').replace(/\s+/g, ' ').trim();
+    // drop a leading street address if a city remains after a comma in the original
+    const parts = q.split(',').map(s => s.trim()).filter(Boolean);
+    if (parts.length >= 2 && /^\d/.test(parts[0])) city = parts[1].replace(/\b\d{5}(?:-\d{4})?\b/g, '').replace(new RegExp('\\b(' + (stateName || 'zzzz') + '|' + (stateName ? STATES[stateName] : 'zzzz') + ')\\b', 'ig'), '').trim() || city;
+    return { q, zip, stateName, city };
+  }
+
+  function stateMatches(result, stateName) {
+    if (!stateName) return true;
+    const admin = String(result.admin1 || '').toLowerCase();
+    return admin === stateName || STATES[admin] === STATES[stateName];
+  }
+
+  function labelFor(result, parsed) {
+    const st = STATES[String(result.admin1 || '').toLowerCase()];
+    if (result.country_code === 'US' && st) return result.name + ', ' + st;
+    if (result.admin1) return result.name + ', ' + result.admin1;
+    return result.name + (result.country ? ', ' + result.country : '');
+  }
+
+  async function findHome() {
+    const input = $('#fHome');
+    const status = $('#homeStatus');
+    const raw = input.value.trim();
+    if (!raw) { status.textContent = 'Enter an address, city, or ZIP first.'; return; }
+    status.textContent = 'Looking up that location…';
+    $('#homeResult').classList.add('hidden');
+    try {
+      const parsed = parsePlaceQuery(raw);
+      let results = [];
+      if (parsed.zip) results = await geoSearch(parsed.zip);
+      if (!results.length && parsed.city) results = await geoSearch(parsed.city);
+      if (!results.length) results = await geoSearch(parsed.q);
+      let pool = results.filter(r => stateMatches(r, parsed.stateName));
+      if (!pool.length && parsed.stateName) pool = [];
+      if (!pool.length) pool = results;
+      const us = pool.filter(r => r.country_code === 'US');
+      const chosen = (us[0] || pool[0]);
+      if (!chosen) {
+        state.home = null;
+        status.textContent = 'We couldn’t find that place. Try a city and state, like Springfield, KY, or a 5-digit ZIP.';
+        renderHomeResult();
+        render();
+        return;
+      }
+      if (parsed.stateName && !stateMatches(chosen, parsed.stateName)) {
+        state.home = null;
+        status.textContent = 'We couldn’t match that city and state. Try a 5-digit ZIP.';
+        renderHomeResult();
+        render();
+        return;
+      }
+      const place = {
+        label: labelFor(chosen, parsed),
+        lat: chosen.latitude,
+        lon: chosen.longitude,
+        tz: chosen.timezone || 'America/New_York',
+      };
+      const cands = candidatesFor(state.mode, place);
+      if (!cands.length) {
+        state.home = null;
+        status.textContent = 'We found ' + place.label + ', but couldn’t match a bright star that rises high enough from there.';
+        renderHomeResult();
+        render();
+        return;
+      }
+      state.home = { ...place, cands };
+      state.homeIdx = 0;
+      status.textContent = '';
+      applyHomePick();
+      renderHomeResult();
+      render();
+    } catch (err) {
+      status.textContent = 'The location lookup didn’t respond. Check your connection and try again.';
+    }
+  }
+
+  function assignedCode() {
+    if (isHomePkg() && currentHomePick()) return currentHomePick().o.code;
+    if (state.mode === 'star') return slugCode(currentStar().n);
+    if (state.mode === 'couple') return BINARIES[state.binIdx].code || slugCode(BINARIES[state.binIdx].n);
+    if (state.mode === 'custom') return SECTORS[state.secIdx].code || slugCode(SECTORS[state.secIdx].short);
+    const mo = currentMoon();
+    return slugCode(mo.plot);
+  }
+
+  function checkoutUrl() {
+    const p = PACKAGES[state.pkg];
+    if (!p || !p.pay) return '';
+    let ref = (state.regId + '_' + assignedCode()).replace(/[^A-Za-z0-9_-]/g, '');
+    if (ref.length > 200) ref = ref.slice(0, 200);
+    return p.pay + '?client_reference_id=' + encodeURIComponent(ref);
+  }
+
   /* ---------- Render certificate ---------- */
   function render() {
     const mode = state.mode;
@@ -209,7 +607,19 @@
     starList.classList.toggle('hidden', mode !== 'custom');
 
     let rows;
-    if (mode === 'star') {
+    const homePick = isHomePkg() ? currentHomePick() : null;
+    if (mode === 'star' && homePick) {
+      const s = homePick.o, sky = homePick.sky;
+      $('#certPlace').innerHTML = 'in the constellation of <strong>' + esc(s.c) + '</strong><br><span class="cert-home">' + esc(homeLine(homePick)) + '</span>';
+      rows = [
+        ['Star', s.n], ['Right Ascension', fmtRaH(s.raH)], ['Declination', fmtDecD(s.decD)],
+        ['Magnitude', s.mag.toFixed(2)], ['Highest Point', Math.round(sky.maxAlt) + '° above the horizon'],
+        ['Best Months', sky.months], ['Dedication Date', fmtDate(fDate.value)], ['Registry ID', state.regId],
+      ];
+      $('#assignLabel').textContent = 'Star Visible From Home';
+      $('#assignVal').textContent = s.n + ' · ' + state.regId;
+      $('#assignBtnText').textContent = 'Assign Another Visible Star';
+    } else if (mode === 'star') {
       const c = fConst.value, s = currentStar();
       $('#certPlace').innerHTML = 'in the constellation of <strong>' + esc(c) + '</strong>';
       rows = [
@@ -221,11 +631,14 @@
       $('#assignBtnText').textContent = 'Assign Another Star';
     } else if (mode === 'couple') {
       const b = BINARIES[state.binIdx];
-      $('#certPlace').innerHTML = 'the binary star <strong>' + esc(b.n) + '</strong> in ' + esc(b.c);
+      const homeBit = homePick ? '<br><span class="cert-home">' + esc(homeLine(homePick)) + '</span>' : '';
+      $('#certPlace').innerHTML = 'the binary star <strong>' + esc(b.n) + '</strong> in ' + esc(b.c) + homeBit;
       rows = [
         ['Binary System', b.n], ['Constellation', b.c], ['Right Ascension', b.ra],
-        ['Declination', b.dec], ['Dedication Date', fmtDate(fDate.value)], ['Registry ID', state.regId],
+        ['Declination', b.dec],
       ];
+      if (homePick) rows.push(['Highest Point', Math.round(homePick.sky.maxAlt) + '° above the horizon'], ['Best Months', homePick.sky.months]);
+      rows.push(['Dedication Date', fmtDate(fDate.value)], ['Registry ID', state.regId]);
       $('#assignLabel').textContent = 'Assigned Binary Pair';
       $('#assignVal').textContent = b.n + ' · ' + state.regId;
       $('#assignBtnText').textContent = 'Assign Another Pair';
@@ -233,14 +646,17 @@
     } else if (mode === 'custom') {
       const sec = SECTORS[state.secIdx];
       const names = customStarNames();
-      $('#certPlace').innerHTML = 'charted in the <strong>' + esc(sec.short) + '</strong> sector of ' + esc(sec.c);
+      const homeBit = homePick ? '<br><span class="cert-home">' + esc(homeLine(homePick)) + '</span>' : '';
+      $('#certPlace').innerHTML = 'charted in the <strong>' + esc(sec.short) + '</strong> sector of ' + esc(sec.c) + homeBit;
       diagram.innerHTML = constellationSvg(names, { dark: false });
       const shown = names.map((n, i) => n || 'Star ' + (i + 1));
       starList.innerHTML = shown.map((n, i) => '<li><span>' + (i + 1) + '</span>' + esc(n) + '</li>').join('');
       rows = [
         ['Sky Sector', sec.short], ['Constellation', sec.c], ['Center R.A.', sec.ra],
-        ['Center Dec.', sec.dec], ['Dedication Date', fmtDate(fDate.value)], ['Registry ID', state.regId],
+        ['Center Dec.', sec.dec],
       ];
+      if (homePick) rows.push(['Highest Point', Math.round(homePick.sky.maxAlt) + '° above the horizon'], ['Best Months', homePick.sky.months]);
+      rows.push(['Dedication Date', fmtDate(fDate.value)], ['Registry ID', state.regId]);
       $('#assignLabel').textContent = 'Assigned Sky Sector';
       $('#assignVal').textContent = sec.short + ' · ' + state.regId;
       $('#assignBtnText').textContent = 'Assign Another Sector';
@@ -258,6 +674,7 @@
     }
     $('#certData').innerHTML = rows.map(([k, v]) => '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>').join('');
     $('#certQr').innerHTML = qrSvg(state.regId + name);
+    $('#constWrap').classList.toggle('hidden', mode !== 'star' || isHomePkg());
   }
 
   /* ---------- Custom constellation diagram ---------- */
@@ -373,11 +790,32 @@
     '</svg>';
   }
 
+
+  function homeSkyPlot(st) {
+    return '<svg class="sky" viewBox="0 0 100 100" role="img" aria-label="Sky map highlighting ' + esc(st.n) + '">' +
+      '<defs><radialGradient id="skybgh" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#14224d"/><stop offset="1" stop-color="#040714"/></radialGradient>' +
+      '<radialGradient id="hgh"><stop offset="0" stop-color="#e5c158" stop-opacity=".75"/><stop offset="1" stop-color="#e5c158" stop-opacity="0"/></radialGradient>' +
+      '<clipPath id="skych"><circle cx="50" cy="50" r="49"/></clipPath></defs>' +
+      '<circle cx="50" cy="50" r="49" fill="url(#skybgh)"/>' +
+      '<g clip-path="url(#skych)">' + starField(st.code, 160) +
+      '<g><circle cx="50" cy="46" r="9" fill="url(#hgh)"/><circle cx="50" cy="46" r="5" fill="none" stroke="#e5c158" stroke-width=".4" stroke-dasharray="1 1.2"/><path d="M50 42v8M46 46h8" stroke="#f1d98a" stroke-width=".35" stroke-opacity=".8"/><circle cx="50" cy="46" r="2.1" fill="#f1d98a"/>' +
+      '<text x="50" y="38" font-size="3.4" fill="#e5c158" text-anchor="middle" font-family="Cinzel,serif">' + esc(st.n) + '</text></g></g>' +
+      '<text x="50" y="95" font-size="3" fill="#e5c158" fill-opacity=".7" text-anchor="middle" font-family="Cinzel,serif" letter-spacing=".6">' + esc(String(st.c).toUpperCase()) + '</text>' +
+    '</svg>';
+  }
+
   function renderDedication() {
     const mode = state.mode;
     const note = fNote.value.trim();
     let place, coords, lead, map, heading = recipientLabel();
-    if (mode === 'star') {
+    const dedHome = isHomePkg() ? currentHomePick() : null;
+    if (mode === 'star' && dedHome) {
+      const st = dedHome.o;
+      lead = 'A star dedicated to';
+      place = st.n + ' · Constellation ' + st.c;
+      coords = [['Right Asc.', fmtRaH(st.raH)], ['Declination', fmtDecD(st.decD)], ['Magnitude', st.mag.toFixed(2)], ['Visible From', state.home.label], ['Highest Point', Math.round(dedHome.sky.maxAlt) + '°']];
+      map = homeSkyPlot(st);
+    } else if (mode === 'star') {
       const st = currentStar();
       lead = 'A star dedicated to';
       place = st.n + ' · Constellation ' + fConst.value;
@@ -388,12 +826,14 @@
       lead = 'A binary star pair dedicated to';
       place = b.n + ' · Constellation ' + b.c;
       coords = [['Right Asc.', b.ra], ['Declination', b.dec], ['Separation', b.sep]];
+      if (dedHome) coords.push(['Visible From', state.home.label]);
       map = binaryPlot();
     } else if (mode === 'custom') {
       const sec = SECTORS[state.secIdx];
       lead = 'A constellation named';
       place = 'Charted in ' + sec.short + ' · ' + sec.c;
       coords = [['Center R.A.', sec.ra], ['Center Dec.', sec.dec], ['Stars', String(customStarNames().filter(Boolean).length || 5)]];
+      if (dedHome) coords.push(['Visible From', state.home.label]);
       map = constellationSvg(customStarNames(), { dark: true });
     } else {
       const mo = currentMoon();
@@ -420,9 +860,9 @@
     const p = PACKAGES[state.pkg];
     const name = recipientLabel();
     const detailMap = {
-      star: () => currentStar().n + ' · ' + fConst.value,
-      couple: () => BINARIES[state.binIdx].n + ' · ' + BINARIES[state.binIdx].c,
-      custom: () => SECTORS[state.secIdx].short + ' · ' + SECTORS[state.secIdx].c,
+      star: () => { const hp = isHomePkg() ? currentHomePick() : null; return hp ? hp.o.n + ' · ' + hp.o.c + ' · Visible from ' + state.home.label : currentStar().n + ' · ' + fConst.value; },
+      couple: () => { const b = BINARIES[state.binIdx]; const hp = isHomePkg() ? currentHomePick() : null; return b.n + ' · ' + b.c + (hp ? ' · Visible from ' + state.home.label : ''); },
+      custom: () => { const s = SECTORS[state.secIdx]; const hp = isHomePkg() ? currentHomePick() : null; return s.short + ' · ' + s.c + (hp ? ' · Visible from ' + state.home.label : ''); },
       moon: () => currentMoon().plot + ' · ' + fRegion.value,
     };
     const labelMap = { star: 'Star', couple: 'Binary pair', custom: 'Sky sector', moon: 'Lunar acre' };
@@ -432,6 +872,7 @@
       '<div class="co-row"><span>' + (state.mode === 'custom' ? 'Constellation' : 'Dedicated to') + '</span><b>' + esc(name) + '</b></div>' +
       '<div class="co-row"><span>' + labelMap[state.mode] + '</span><b>' + esc(detail) + '</b></div>' +
       '<div class="co-row"><span>Registry ID</span><b>' + esc(state.regId) + '</b></div>' +
+      (isHomePkg() && !currentHomePick() ? '<div class="co-row"><span>Location</span><b>Add a city or ZIP in “Find a Star Above Your Home” so we can choose the star</b></div>' : '') +
       '<div class="co-row total"><span>Total</span><b>$' + p.price + '.00</b></div>';
   }
 
@@ -441,7 +882,7 @@
     document.querySelectorAll('.switch-btn').forEach(b => {
       const on = b.dataset.mode === mode; b.classList.toggle('active', on); b.setAttribute('aria-selected', on);
     });
-    $('#constWrap').classList.toggle('hidden', mode !== 'star');
+    $('#constWrap').classList.toggle('hidden', mode !== 'star' || isHomePkg());
     $('#regionWrap').classList.toggle('hidden', mode !== 'moon');
     $('#binaryWrap').classList.toggle('hidden', mode !== 'couple');
     $('#sectorWrap').classList.toggle('hidden', mode !== 'custom');
@@ -449,8 +890,14 @@
     $('#coupleWrap').classList.toggle('hidden', mode !== 'couple');
     $('#customWrap').classList.toggle('hidden', mode !== 'custom');
     if (PACKAGES[state.pkg].mode !== mode) state.pkg = mode + '-digital';
+    if (state.home) {
+      state.home.cands = candidatesFor(state.mode, state.home);
+      state.homeIdx = 0;
+      applyHomePick();
+    }
     newRegId();
     renderPkgChoice();
+    renderHomeResult();
     render();
   }
 
@@ -462,7 +909,11 @@
   fConst.addEventListener('change', () => { newRegId(); render(); });
   fRegion.addEventListener('change', () => { newRegId(); render(); });
   $('#assignBtn').addEventListener('click', () => {
-    if (state.mode === 'star') { const c = fConst.value; state.starIdx[c] = (state.starIdx[c] + 1) % STARS[c].length; }
+    if (isHomePkg() && state.home && state.home.cands && state.home.cands.length) {
+      state.homeIdx = (state.homeIdx + 1) % state.home.cands.length;
+      applyHomePick();
+      renderHomeResult();
+    } else if (state.mode === 'star') { const c = fConst.value; state.starIdx[c] = (state.starIdx[c] + 1) % STARS[c].length; }
     else if (state.mode === 'couple') state.binIdx = (state.binIdx + 1) % BINARIES.length;
     else if (state.mode === 'custom') { state.secIdx = (state.secIdx + 1) % SECTORS.length; state.shapeIdx = (state.shapeIdx + 1) % SHAPES.length; }
     else state.moonPlot++;
@@ -470,13 +921,14 @@
   });
   $('#pkgChoice').addEventListener('click', e => {
     const b = e.target.closest('[data-pkg]'); if (!b) return;
-    state.pkg = b.dataset.pkg; renderPkgChoice();
+    state.pkg = b.dataset.pkg; applyHomePick(); renderPkgChoice(); renderHomeResult(); render();
   });
   document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.pick;
     if (PACKAGES[k].mode !== state.mode) setMode(PACKAGES[k].mode);
-    state.pkg = k; renderPkgChoice();
-    $('#builder').scrollIntoView({ behavior: 'smooth' });
+    state.pkg = k; applyHomePick(); renderPkgChoice(); renderHomeResult(); render();
+    const target = (PACKAGES[k].home && state.mode !== 'moon') ? $('#homeFinder') : $('#builder');
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
 
   /* Modals */
@@ -485,7 +937,17 @@
   function closeModals() { document.querySelectorAll('.modal.open').forEach(m => { m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); }); document.body.classList.remove('locked'); if (lastFocus) lastFocus.focus(); }
   $('#qrBtn').addEventListener('click', () => { renderDedication(); openModal($('#qrModal')); });
   $('#checkoutBtn').addEventListener('click', () => { renderCheckout(); openModal($('#coModal')); });
-  $('#coPay').addEventListener('click', () => { const url = PACKAGES[state.pkg] && PACKAGES[state.pkg].pay; if (url) window.location.href = url; });
+  $('#coPay').addEventListener('click', () => { const url = checkoutUrl(); if (url) window.location.href = url; });
+  $('#homeBtn').addEventListener('click', findHome);
+  $('#fHome').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); findHome(); } });
+  $('#homeUpgrade').addEventListener('click', () => {
+    if (state.mode === 'moon') return;
+    state.pkg = state.mode + '-home';
+    applyHomePick();
+    renderPkgChoice();
+    renderHomeResult();
+    render();
+  });
   document.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeModals));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
 
@@ -520,5 +982,6 @@
   /* ---------- Init ---------- */
   newRegId();
   renderPkgChoice();
+  renderHomeResult();
   render();
 })();
