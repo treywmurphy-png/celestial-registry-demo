@@ -278,3 +278,5 @@ body.locked{overflow:hidden}
 .cert-stars{list-style:none;padding:0;margin:2px auto 10px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;max-width:330px}
 .cert-stars li{font-family:var(--display);font-size:15px;color:#3d3522;display:inline-flex;align-items:center;gap:5px;overflow-wrap:anywhere}
 .cert-stars li span{font-family:var(--sans);font-size:8px;color:#8a6c22;border:1px solid rgba(184,150,62,.6);border-radius:50%;width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+
+.co-note{margin:0;font-size:13.5px;color:var(--muted);line-height:1.45}

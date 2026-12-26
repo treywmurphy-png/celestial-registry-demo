@@ -82,14 +82,14 @@
     { n: 'Alpha Persei Cluster · Perseus',     short: 'Alpha Persei Cluster',  c: 'Perseus',         ra: '03h 24m 19s', dec: '+49° 51′ 40″' },
   ];
   const PACKAGES = {
-    'star-digital': { mode: 'star', name: 'Single Star — Digital Keepsake', price: 29 },
-    'star-framed':  { mode: 'star', name: 'Single Star — Framed Print + Digital', price: 59 },
-    'couple-digital': { mode: 'couple', name: 'Couples Binary Star — Digital Keepsake', price: 49 },
-    'couple-framed':  { mode: 'couple', name: 'Couples Binary Star — Framed Print + Digital', price: 89 },
-    'custom-digital': { mode: 'custom', name: 'Custom Constellation — Digital Keepsake', price: 79 },
-    'custom-framed':  { mode: 'custom', name: 'Custom Constellation — Framed Print + Digital', price: 129 },
-    'moon-digital': { mode: 'moon', name: 'Lunar Keepsake Acre — Digital Deed & Moon Map', price: 25 },
-    'moon-framed':  { mode: 'moon', name: 'Lunar Keepsake Acre — Framed Print + Digital', price: 55 },
+    'star-digital': { mode: 'star', name: 'Single Star — Digital Keepsake', price: 29, pay: 'https://buy.stripe.com/00w5kFgI02LJ0ko44Y5J601' },
+    'star-framed':  { mode: 'star', name: 'Single Star — Framed Print + Digital', price: 59, pay: 'https://buy.stripe.com/aFa14pfDWaeb5EIbxq5J602' },
+    'couple-digital': { mode: 'couple', name: 'Couples Binary Star — Digital Keepsake', price: 49, pay: 'https://buy.stripe.com/cNi9AV3Ve8637MQ30U5J603' },
+    'couple-framed':  { mode: 'couple', name: 'Couples Binary Star — Framed Print + Digital', price: 89, pay: 'https://buy.stripe.com/5kQ6oJfDWdqnd7adFy5J604' },
+    'custom-digital': { mode: 'custom', name: 'Custom Constellation — Digital Keepsake', price: 79, pay: 'https://buy.stripe.com/00w6oJajC3PN3wA7ha5J605' },
+    'custom-framed':  { mode: 'custom', name: 'Custom Constellation — Framed Print + Digital', price: 129, pay: 'https://buy.stripe.com/dRm28tfDWbifaZ2fNG5J606' },
+    'moon-digital': { mode: 'moon', name: 'Lunar Keepsake Acre — Digital Deed & Moon Map', price: 25, pay: 'https://buy.stripe.com/9B628t1N60DB8QUfNG5J607' },
+    'moon-framed':  { mode: 'moon', name: 'Lunar Keepsake Acre — Framed Print + Digital', price: 55, pay: 'https://buy.stripe.com/9B6dRbcrK863aZ2dFy5J608' },
   };
 
   /* ---------- State ---------- */
@@ -433,7 +433,6 @@
       '<div class="co-row"><span>' + labelMap[state.mode] + '</span><b>' + esc(detail) + '</b></div>' +
       '<div class="co-row"><span>Registry ID</span><b>' + esc(state.regId) + '</b></div>' +
       '<div class="co-row total"><span>Total</span><b>$' + p.price + '.00</b></div>';
-    const d = $('#coDemo'); d.textContent = 'Demo preview — no real payment is connected yet.'; d.classList.remove('ok');
   }
 
   /* ---------- Mode ---------- */
@@ -486,7 +485,7 @@
   function closeModals() { document.querySelectorAll('.modal.open').forEach(m => { m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); }); document.body.classList.remove('locked'); if (lastFocus) lastFocus.focus(); }
   $('#qrBtn').addEventListener('click', () => { renderDedication(); openModal($('#qrModal')); });
   $('#checkoutBtn').addEventListener('click', () => { renderCheckout(); openModal($('#coModal')); });
-  $('#coPay').addEventListener('click', () => { const d = $('#coDemo'); d.textContent = 'This is a demo preview — no payment was taken and no real checkout is connected yet.'; d.classList.add('ok'); });
+  $('#coPay').addEventListener('click', () => { const url = PACKAGES[state.pkg] && PACKAGES[state.pkg].pay; if (url) window.location.href = url; });
   document.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeModals));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
 
