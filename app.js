@@ -175,9 +175,17 @@
     'star-home':    { mode: 'star', name: 'Single Star — Visible From Home', price: 39, pay: 'https://buy.stripe.com/fZu3cx0J22LJ2sw8le5J60c', home: true },
     'couple-home':    { mode: 'couple', name: 'Couples Binary Star — Visible From Home', price: 59, pay: 'https://buy.stripe.com/cNibJ363meur1oscBu5J60d', home: true },
     'custom-home':    { mode: 'custom', name: 'Custom Constellation — Visible From Home', price: 89, pay: 'https://buy.stripe.com/8x26oJgI05XVffiatm5J60e', home: true },
-    'moon-digital': { mode: 'moon', name: 'Lunar Keepsake Acre — Digital Deed & Moon Map', price: 25, pay: 'https://buy.stripe.com/9B628t1N60DB8QUfNG5J607' },
-    'bundle-valentine': { mode: 'couple', name: "Valentine's Bundle — Couples Binary Star + Lunar Keepsake Acre", price: 69, pay: 'https://buy.stripe.com/3cI3cx63m3PN8QU44Y5J60f', home: true, bundle: true },
   };
+  // Valentine's Day Flash Sale: 25% off, through Feb 14, 2027 (ends Feb 15, 2027 00:00 ET).
+  const SALE_ENDS_AT = Date.parse('2027-02-15T05:00:00Z');
+  const SALE_ON = Date.now() < SALE_ENDS_AT;
+  const SALE = {
+    'star-home':   { price: 29, pay: 'https://buy.stripe.com/4gM4gB1N6bifebe30U5J60g' },
+    'couple-home': { price: 44, pay: 'https://buy.stripe.com/7sYeVf77qgCz2swbxq5J60h' },
+    'custom-home': { price: 67, pay: 'https://buy.stripe.com/eVqdRb77qcmj4AEatm5J60i' },
+  };
+  function pkgPrice(k) { return SALE_ON && SALE[k] ? SALE[k].price : PACKAGES[k].price; }
+  function pkgPay(k) { return SALE_ON && SALE[k] ? SALE[k].pay : PACKAGES[k].pay; }
   const DEFAULT_PKG = { star: 'star-home', couple: 'couple-home', custom: 'custom-home', moon: 'moon-digital' };
 
   /* ---------- State ---------- */
@@ -260,7 +268,7 @@
   /* ---------- Package choices ---------- */
   // The Digital / Visible From Home package toggle was removed: every star is Visible From Home.
   function renderPkgChoice() {}
-  function isBundle() { return !!(PACKAGES[state.pkg] && PACKAGES[state.pkg].bundle); }
+  function isBundle() { return false; }
 
 
   /* ---------- Visible From Home ---------- */
@@ -572,9 +580,10 @@
   function checkoutUrl() {
     const p = PACKAGES[state.pkg];
     if (!p || !p.pay) return '';
+    const pay = pkgPay(state.pkg) || p.pay;
     let ref = (state.regId + '_' + assignedCode()).replace(/[^A-Za-z0-9_-]/g, '');
     if (ref.length > 200) ref = ref.slice(0, 200);
-    return p.pay + '?client_reference_id=' + encodeURIComponent(ref);
+    return pay + '?client_reference_id=' + encodeURIComponent(ref);
   }
 
   /* ---------- Render certificate ---------- */
@@ -877,7 +886,8 @@
       (isBundle() ? '<div class="co-row"><span>Lunar acre</span><b>' + esc(currentMoon().plot) + ' · ' + esc(fRegion.value) + '</b></div>' : '') +
       '<div class="co-row"><span>Registry ID</span><b>' + esc(state.regId) + '</b></div>' +
       (isHomePkg() && !currentHomePick() ? '<div class="co-row"><span>Location</span><b>Add a city or ZIP in “Find a Star Above Your Home” so we can choose the star</b></div>' : '') +
-      '<div class="co-row total"><span>Total</span><b>$' + p.price + '.00</b></div>';
+      (pkgPrice(state.pkg) < p.price ? '<div class="co-row"><span>Regular price</span><b><s>$' + p.price + '.00</s></b></div><div class="co-row"><span>Valentine&rsquo;s Flash Sale</span><b>25% OFF</b></div>' : '') +
+      '<div class="co-row total"><span>Total</span><b>$' + pkgPrice(state.pkg) + '.00</b></div>';
   }
 
   /* ---------- Mode ---------- */
@@ -981,13 +991,18 @@
 
   /* ---------- Init ---------- */
   newRegId();
-  // Valentine's Bundle is available through Feb 14, 2027 (US Eastern); hidden from Feb 15, 2027 00:00 ET.
+  // Sale display: banner, struck-through regular prices and 25% OFF tags only while the sale is on.
   (function () {
-    const vb = $('#valentineBundle');
-    if (!vb) return;
-    const endsAt = Date.parse('2027-02-15T05:00:00Z');
-    if (Date.now() < endsAt) vb.hidden = false;
-    else if (isBundle()) state.pkg = 'couple-home';
+    const banner = $('#saleBanner');
+    if (!SALE_ON) {
+      if (banner) banner.hidden = true;
+      document.querySelectorAll('[data-sale-only]').forEach(el => { el.hidden = true; });
+      document.querySelectorAll('[data-price-for]').forEach(el => { el.textContent = '$' + PACKAGES[el.dataset.priceFor].price; });
+      document.body.classList.remove('sale-on');
+    } else {
+      if (banner) banner.hidden = false;
+      document.body.classList.add('sale-on');
+    }
   })();
   renderPkgChoice();
   renderHomeResult();

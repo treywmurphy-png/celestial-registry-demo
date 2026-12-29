@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Celestial Registry — Name a Star or Dedicate a Piece of the Moon</title>
-<meta name="description" content="Symbolic star and moon keepsake gifts with an instant certificate, interactive sky map and QR dedication page.">
+<title>Celestial Registry — Name a Star They Can See From Home</title>
+<meta name="description" content="Symbolic star keepsake gifts: name a star chosen to be visible from their home, with an instant certificate, interactive sky map and QR dedication page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -12,14 +12,19 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23060a17'/%3E%3Cpath d='M16 4l3.2 8.2L28 13l-6.6 5.4L23.4 27 16 22.3 8.6 27l2-8.6L4 13l8.8-.8z' fill='%23e5c158'/%3E%3C/svg%3E">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:title" content="Celestial Registry — Name a Star or Dedicate a Piece of the Moon">
-<meta property="og:description" content="Symbolic star and moon keepsake gifts with a live certificate preview.">
+<meta property="og:title" content="Celestial Registry — Name a Star They Can See From Home">
+<meta property="og:description" content="Symbolic star keepsake gifts with a live certificate preview. Every star is chosen to be visible from their home.">
 <meta property="og:image" content="https://celestialregistry.shop/og-image.png">
 <meta property="og:url" content="https://celestialregistry.shop/">
 <meta property="og:type" content="website">
 </head>
 <body>
 <canvas id="starfield" aria-hidden="true"></canvas>
+
+<div class="sale-banner" id="saleBanner" role="region" aria-label="Valentine's Day Flash Sale">
+  <p class="sale-banner-main">Valentine&rsquo;s Day Flash Sale &mdash; 25% Off Every Star</p>
+  <p class="sale-banner-sub">Ends Feb&nbsp;14 &middot; Discount applied automatically at checkout</p>
+</div>
 
 <header class="nav">
   <a class="brand" href="#top" aria-label="Celestial Registry home">
@@ -40,7 +45,7 @@
   <section class="hero">
     <div class="hero-copy">
       <p class="eyebrow"><span class="rule"></span> Symbolic Keepsake Gifts <span class="rule"></span></p>
-      <h1>Name a Star or Dedicate a Piece <em>of the Moon</em></h1>
+      <h1>Name a Star <em>They Can See From Home</em></h1>
       <p class="lede">Give someone a place in the night sky — a keepsake certificate, a sky map of their star, and a dedication page they can open with a single scan.</p>
       <div class="hero-actions">
         <a class="btn btn-gold" href="#builder">Create Your Gift</a>
@@ -57,10 +62,10 @@
         </li>
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>
-          <span><strong>Unique Real Coordinates</strong>Every dedication is tied to a real star or lunar location</span>
+          <span><strong>Unique Real Coordinates</strong>Every dedication is tied to a real star, chosen to be visible from their home</span>
         </li>
       </ul>
-      <p class="hero-note">A symbolic keepsake gift — every star and lunar acre is recorded in our private Celestial Registry catalog.</p>
+      <p class="hero-note">A symbolic keepsake gift — every star is recorded in our private Celestial Registry catalog.</p>
     </div>
 
     <div class="hero-art" aria-hidden="true">
@@ -84,23 +89,6 @@
       <h2>Choose Their Keepsake</h2>
     </div>
 
-    <article class="vbundle" id="valentineBundle" hidden>
-      <div class="vbundle-copy">
-        <p class="vbundle-kicker">Limited Time &middot; Available through Feb&nbsp;14</p>
-        <h3>Valentine&rsquo;s Bundle <span class="vbundle-price">&mdash; $69</span> <span class="vbundle-save">(save $15)</span></h3>
-        <p class="vbundle-includes">Couples Binary Star + Lunar Keepsake Acre</p>
-        <ul>
-          <li>Couples Binary Star certificate, with a binary pair chosen to be visible from their home</li>
-          <li>Lunar Keepsake Deed for a symbolic acre on the Moon</li>
-          <li>Both PDF certificates emailed together right after checkout</li>
-        </ul>
-        <p class="vbundle-value">$84 value for $69. Symbolic novelty keepsakes.</p>
-      </div>
-      <div class="vbundle-cta">
-        <button class="btn btn-gold btn-block" data-pick="bundle-valentine">Choose Valentine&rsquo;s Bundle</button>
-      </div>
-    </article>
-
     <div class="pkg-grid">
       <article class="pkg-line">
         <header class="pkg-line-head">
@@ -111,7 +99,8 @@
         <div class="pkg-options pkg-options-single">
           <div class="pkg pkg-featured">
             <span class="tag">Visible From Home</span>
-            <div class="pkg-top"><h4>Single Star</h4><span class="price">$39</span></div>
+            <div class="pkg-top"><h4>Single Star</h4><span class="price-wrap"><s class="price-was" data-sale-only aria-label="Regular price $39">$39</s><span class="price" data-price-for="star-home">$29</span></span></div>
+            <span class="sale-tag" data-sale-only>25% OFF</span>
             <ul>
               <li>Instant PDF certificate</li>
               <li>Interactive sky map &amp; QR dedication page</li>
@@ -132,7 +121,8 @@
         <div class="pkg-options pkg-options-single">
           <div class="pkg pkg-featured">
             <span class="tag">Visible From Home</span>
-            <div class="pkg-top"><h4>Couples Binary Star</h4><span class="price">$59</span></div>
+            <div class="pkg-top"><h4>Couples Binary Star</h4><span class="price-wrap"><s class="price-was" data-sale-only aria-label="Regular price $59">$59</s><span class="price" data-price-for="couple-home">$44</span></span></div>
+            <span class="sale-tag" data-sale-only>25% OFF</span>
             <ul>
               <li>Shared certificate with both names</li>
               <li>Sky map of the binary pair &amp; QR dedication page</li>
@@ -153,7 +143,8 @@
         <div class="pkg-options pkg-options-single">
           <div class="pkg pkg-featured">
             <span class="tag">Visible From Home</span>
-            <div class="pkg-top"><h4>Custom Constellation</h4><span class="price">$89</span></div>
+            <div class="pkg-top"><h4>Custom Constellation</h4><span class="price-wrap"><s class="price-was" data-sale-only aria-label="Regular price $89">$89</s><span class="price" data-price-for="custom-home">$67</span></span></div>
+            <span class="sale-tag" data-sale-only>25% OFF</span>
             <ul>
               <li>Certificate with your constellation name &amp; 5 named stars</li>
               <li>Custom constellation sky map &amp; QR dedication page</li>
@@ -165,24 +156,6 @@
         </div>
       </article>
 
-      <article class="pkg-line">
-        <header class="pkg-line-head">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 6a18 18 0 1 0 12 31.5A15 15 0 0 1 30 6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="17" cy="22" r="2.2" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="23" cy="32" r="1.6" fill="none" stroke="currentColor" stroke-width="1"/></svg>
-          <h3>Lunar Keepsake Acre</h3>
-          <p>A symbolic acre on the Moon, placed in a named lunar region.</p>
-        </header>
-        <div class="pkg-options pkg-options-single">
-          <div class="pkg">
-            <div class="pkg-top"><h4>Digital Deed &amp; Moon Map</h4><span class="price">$25</span></div>
-            <ul>
-              <li>Instant PDF lunar deed certificate</li>
-              <li>Moon map &amp; QR dedication page</li>
-              <li>Lunar latitude &amp; longitude</li>
-            </ul>
-            <button class="btn btn-outline btn-block" data-pick="moon-digital">Choose Lunar Acre</button>
-          </div>
-        </div>
-      </article>
     </div>
 
     <p class="disclosure" role="note"><strong>Symbolic novelty gift</strong> — every dedication is recorded in the Celestial Registry private catalog. Not an official IAU astronomical designation or legal property deed.</p>
@@ -210,10 +183,6 @@
           <button type="button" class="switch-btn" role="tab" aria-selected="false" data-mode="custom">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l4-8 5 3 4-7 3 9" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="4" cy="17" r="1.6" fill="currentColor"/><circle cx="8" cy="9" r="1.8" fill="currentColor"/><circle cx="13" cy="12" r="1.5" fill="currentColor"/><circle cx="17" cy="5" r="1.7" fill="currentColor"/><circle cx="20" cy="14" r="1.5" fill="currentColor"/></svg>
             Constellation
-          </button>
-          <button type="button" class="switch-btn" role="tab" aria-selected="false" data-mode="moon">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3.5a8.5 8.5 0 1 0 5.5 15A7.2 7.2 0 0 1 15 3.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-            Moon Keepsake
           </button>
         </div>
 
@@ -391,7 +360,7 @@
       <h2>How It Works</h2>
     </div>
     <ol class="steps">
-      <li><span class="step-num">01</span><h3>Personalize</h3><p>Choose a star or a lunar acre, add their name, the date, and a short dedication.</p></li>
+      <li><span class="step-num">01</span><h3>Personalize</h3><p>Choose a star package, add their name, the date, and a short dedication.</p></li>
       <li><span class="step-num">02</span><h3>Receive Instantly</h3><p>Your certificate PDF and QR dedication page are created right away and sent to your email.</p></li>
       <li><span class="step-num">03</span><h3>Gift the Moment</h3><p>Save it, share it, or send it digitally — they scan the QR code to see their place in the sky.</p></li>
     </ol>
@@ -414,7 +383,7 @@
       </details>
       <details>
         <summary>Is this legal ownership?</summary>
-        <p>No. No one can legally own a star or land on the Moon. This is a symbolic novelty keepsake gift: a personalized certificate, sky or moon map, and a record in our private registry. It is not an official astronomical designation or a legal property deed.</p>
+        <p>No. No one can legally own a star. This is a symbolic novelty keepsake gift: a personalized certificate, sky map, and a record in our private registry. It is not an official astronomical designation or a legal property deed.</p>
       </details>
       <details>
         <summary>Can I see the dedication page before I buy?</summary>

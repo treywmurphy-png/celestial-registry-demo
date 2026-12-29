@@ -316,3 +316,13 @@ body.locked{overflow:hidden}
 .vbundle-value{margin:0;font-size:12.5px;color:var(--muted)}
 .vbundle-cta .btn{min-width:220px}
 @media (min-width:760px){.vbundle{grid-template-columns:1fr auto;align-items:center;padding:32px 34px}.vbundle h3{font-size:32px}}
+
+/* Valentine's Day Flash Sale */
+.sale-banner{background:linear-gradient(90deg,#b8963e,#f1d98a 50%,#b8963e);color:#14100a;text-align:center;padding:10px 16px 9px}
+.sale-banner-main{margin:0;font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.06em;line-height:1.3}
+.sale-banner-sub{margin:2px 0 0;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.price-wrap{display:flex;align-items:baseline;gap:10px}
+.price-was{font-family:var(--display);font-size:22px;color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(229,193,88,.8);text-decoration-thickness:2px}
+.sale-tag{position:absolute;top:-10px;left:16px;background:#8e1f2f;color:#fff4e0;border:1px solid rgba(241,217,138,.7);font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
+.switch{grid-template-columns:repeat(3,1fr)}
+@media (min-width:760px){.sale-banner-main{font-size:19px}.switch{grid-template-columns:repeat(3,1fr)}}
