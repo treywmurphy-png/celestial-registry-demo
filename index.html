@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://celestialregistry.shop/">
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23060a17'/%3E%3Cpath d='M16 4l3.2 8.2L28 13l-6.6 5.4L23.4 27 16 22.3 8.6 27l2-8.6L4 13l8.8-.8z' fill='%23e5c158'/%3E%3C/svg%3E">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -33,11 +34,11 @@
   </a>
   <nav class="nav-links" aria-label="Primary">
     <a href="#packages">Packages</a>
-    <a href="#builder">Create Yours</a>
+    <a href="#packages">Create Yours</a>
     <a href="#how">How It Works</a>
     <a href="#faq">FAQ</a>
   </nav>
-  <a class="btn btn-ghost nav-cta" href="#builder">Design a Gift</a>
+  <a class="btn btn-ghost nav-cta" href="#packages">Design a Gift</a>
 </header>
 
 <main id="top">
@@ -48,7 +49,7 @@
       <h1>Name a Star <em>They Can See From Home</em></h1>
       <p class="lede">Give someone a place in the night sky — a keepsake certificate, a sky map of their star, and a dedication page they can open with a single scan.</p>
       <div class="hero-actions">
-        <a class="btn btn-gold" href="#builder">Create Your Gift</a>
+        <a class="btn btn-gold" href="#packages">Create Your Gift</a>
         <a class="btn btn-outline" href="#packages">View Packages</a>
       </div>
       <ul class="props">
@@ -107,7 +108,7 @@
               <li>A bright star chosen to be visible from their home</li>
               <li>Viewing guide: highest point, direction &amp; best months</li>
             </ul>
-            <button class="btn btn-gold btn-block" data-pick="star-home">Choose Single Star</button>
+            <a class="btn btn-gold btn-block" href="/single-star/">Choose Single Star</a>
           </div>
         </div>
       </article>
@@ -129,7 +130,7 @@
               <li>A binary pair chosen to be visible from their home</li>
               <li>Viewing guide: highest point, direction &amp; best months</li>
             </ul>
-            <button class="btn btn-gold btn-block" data-pick="couple-home">Choose Couples Star</button>
+            <a class="btn btn-gold btn-block" href="/couples-star/">Choose Couples Star</a>
           </div>
         </div>
       </article>
@@ -151,7 +152,7 @@
               <li>Your constellation placed in a star field visible from their home</li>
               <li>Viewing guide: highest point, direction &amp; best months</li>
             </ul>
-            <button class="btn btn-gold btn-block" data-pick="custom-home">Choose Constellation</button>
+            <a class="btn btn-gold btn-block" href="/constellation/">Choose Constellation</a>
           </div>
         </div>
       </article>
@@ -159,189 +160,6 @@
     </div>
 
     <p class="disclosure" role="note"><strong>Symbolic novelty gift</strong> — every dedication is recorded in the Celestial Registry private catalog. Not an official IAU astronomical designation or legal property deed.</p>
-  </section>
-
-  <!-- BUILDER -->
-  <section class="section builder-section" id="builder">
-    <div class="section-head">
-      <p class="eyebrow"><span class="rule"></span> Live Gift Builder <span class="rule"></span></p>
-      <h2>Design It &amp; Watch It Come to Life</h2>
-      <p class="section-sub">Type a name and your certificate updates instantly.</p>
-    </div>
-
-    <div class="builder">
-      <form class="panel" id="builderForm" autocomplete="off" onsubmit="return false">
-        <div class="switch" role="tablist" aria-label="Gift type">
-          <button type="button" class="switch-btn active" role="tab" aria-selected="true" data-mode="star">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.3 6.1 6.5.4-5 4 1.6 6.3L12 16.4l-5.4 3.4 1.6-6.3-5-4 6.5-.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-            Single Star
-          </button>
-          <button type="button" class="switch-btn" role="tab" aria-selected="false" data-mode="couple">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.5" ry="4.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="1.5 1.8" transform="rotate(-20 12 12)"/><path d="M8.5 16l1-2.6 2.8-.2-2.1-1.7.7-2.7L8.5 9.3 6.1 7.8l.7 2.7-2.1 1.7 2.8.2z" fill="currentColor"/><circle cx="16.3" cy="10.2" r="1.9" fill="currentColor"/></svg>
-            Couples Star
-          </button>
-          <button type="button" class="switch-btn" role="tab" aria-selected="false" data-mode="custom">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l4-8 5 3 4-7 3 9" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="4" cy="17" r="1.6" fill="currentColor"/><circle cx="8" cy="9" r="1.8" fill="currentColor"/><circle cx="13" cy="12" r="1.5" fill="currentColor"/><circle cx="17" cy="5" r="1.7" fill="currentColor"/><circle cx="20" cy="14" r="1.5" fill="currentColor"/></svg>
-            Constellation
-          </button>
-        </div>
-
-        <label class="field" id="nameWrap">
-          <span id="nameLabel">Recipient Name</span>
-          <input type="text" id="fName" maxlength="32" value="Sarah Mitchell" placeholder="e.g. Sarah Mitchell">
-        </label>
-        <div class="field-row hidden" id="coupleWrap">
-          <label class="field">
-            <span>First Name</span>
-            <input type="text" id="fFirst" maxlength="20" value="Sarah" placeholder="e.g. Sarah">
-          </label>
-          <label class="field">
-            <span>Second Name</span>
-            <input type="text" id="fSecond" maxlength="20" value="Ethan" placeholder="e.g. Ethan">
-          </label>
-        </div>
-        <div class="hidden" id="customWrap" style="display:grid;gap:16px">
-          <label class="field">
-            <span>Constellation Name</span>
-            <input type="text" id="fCName" maxlength="32" value="The Murphy Family" placeholder="e.g. The Murphy Family">
-          </label>
-          <div class="field">
-            <span>Name Up to 5 Stars</span>
-            <div class="star-names">
-              <input type="text" class="star-name" maxlength="18" value="Trey" aria-label="Star 1 name" placeholder="Star 1">
-              <input type="text" class="star-name" maxlength="18" value="Sarah" aria-label="Star 2 name" placeholder="Star 2">
-              <input type="text" class="star-name" maxlength="18" value="Mom" aria-label="Star 3 name" placeholder="Star 3">
-              <input type="text" class="star-name" maxlength="18" value="Dad" aria-label="Star 4 name" placeholder="Star 4">
-              <input type="text" class="star-name" maxlength="18" value="Buddy" aria-label="Star 5 name" placeholder="Star 5">
-            </div>
-          </div>
-        </div>
-
-        <div class="field-row">
-          <label class="field">
-            <span>Occasion</span>
-            <select id="fOccasion">
-              <option>Anniversary</option>
-              <option>Birthday</option>
-              <option>Valentine's Day</option>
-              <option>Mother's Day</option>
-              <option>Father's Day</option>
-              <option>Christmas</option>
-              <option>Wedding</option>
-              <option>In Loving Memory</option>
-              <option>Just Because</option>
-            </select>
-          </label>
-          <label class="field">
-            <span>Dedication Date</span>
-            <input type="date" id="fDate" value="2026-12-24">
-          </label>
-        </div>
-
-        <label class="field" id="constWrap">
-          <span>Constellation</span>
-          <select id="fConst">
-            <option>Orion</option>
-            <option>Ursa Major</option>
-            <option>Cassiopeia</option>
-            <option>Leo</option>
-            <option>Lyra</option>
-            <option>Cygnus</option>
-          </select>
-        </label>
-        <label class="field hidden" id="binaryWrap">
-          <span>Binary Star System</span>
-          <select id="fBinary">
-            <option>Albireo AB</option>
-            <option>Mizar &amp; Alcor</option>
-            <option>Castor AB</option>
-            <option>Cor Caroli AB</option>
-            <option>Gamma Arietis</option>
-          </select>
-        </label>
-        <label class="field hidden" id="sectorWrap">
-          <span>Star Cluster / Sky Sector</span>
-          <select id="fSector">
-            <option>Pleiades (M45) · Taurus</option>
-            <option>Hyades · Taurus</option>
-            <option>Beehive Cluster (M44) · Cancer</option>
-            <option>Coma Star Cluster · Coma Berenices</option>
-            <option>Alpha Persei Cluster · Perseus</option>
-          </select>
-        </label>
-
-        <label class="field">
-          <span>Personal Dedication <small id="noteCount">0/140</small></span>
-          <textarea id="fNote" rows="3" maxlength="140">To the one who lights up every night of my life. Forever yours, under the same stars.</textarea>
-        </label>
-
-        <div class="home-finder" id="homeFinder">
-          <div class="home-finder-head">
-            <p class="home-kicker">Find a Star Above Your Home</p>
-            <p class="home-sub" id="homeSub">Enter an address, city, or ZIP to see a bright star that is visible from there. Your location is used only in your browser and is never stored.</p>
-          </div>
-          <div class="home-row">
-            <label class="field home-field">
-              <span>Address, City, or ZIP</span>
-              <input type="text" id="fHome" maxlength="80" placeholder="e.g. Springfield, KY 40069" autocomplete="off">
-            </label>
-            <button type="button" class="btn btn-gold" id="homeBtn">Find Star</button>
-          </div>
-          <p class="home-status" id="homeStatus" role="status"></p>
-          <div class="home-result hidden" id="homeResult"></div>
-          <button type="button" class="btn btn-outline btn-sm hidden" id="homeUpgrade">Use Visible From Home</button>
-        </div>
-
-
-
-        <div class="assign-row">
-          <div class="assign-info">
-            <span class="assign-label" id="assignLabel">Assigned Star</span>
-            <span class="assign-val" id="assignVal"></span>
-          </div>
-          <button type="button" class="btn btn-ghost btn-sm" id="assignBtn">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span id="assignBtnText">Assign Another Star</span>
-          </button>
-        </div>
-      </form>
-
-      <div class="preview">
-        <p class="preview-label">Live Certificate Preview</p>
-        <div class="cert-wrap">
-          <article class="cert" id="cert" aria-live="polite">
-            <div class="cert-frame">
-              <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
-              <p class="cert-brand">Celestial Registry</p>
-              <div class="cert-emblem" id="certEmblem"></div>
-              <h3 class="cert-title" id="certTitle">Certificate of Star Dedication</h3>
-              <p class="cert-presented" id="certPresented">This certifies that a star has been dedicated to</p>
-              <p class="cert-name" id="certName">Sarah Mitchell</p>
-              <div class="cert-divider"><span></span><i>✦</i><span></span></div>
-              <p class="cert-place" id="certPlace">in the constellation of <strong>Orion</strong></p>
-              <div class="cert-diagram hidden" id="certDiagram"></div>
-              <ul class="cert-stars hidden" id="certStars"></ul>
-              <p class="cert-note" id="certNote"></p>
-              <dl class="cert-data" id="certData"></dl>
-              <div class="cert-bottom">
-                <div class="cert-sign"><span class="sig">Celestial Registry</span><small>Registrar</small></div>
-                <div class="cert-qr" id="certQr" title="Scan to open the dedication page"></div>
-                <div class="cert-sign"><span class="sig" id="certOccasion">Anniversary</span><small>Occasion</small></div>
-              </div>
-              <p class="cert-foot">Recorded in the Celestial Registry Private Catalog</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="preview-actions">
-          <button type="button" class="btn btn-outline" id="qrBtn">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14 14h3v3h-3zM18 18h2v2h-2zM14 19h2M19 14h1" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
-            Preview QR Dedication Page
-          </button>
-          <button type="button" class="btn btn-gold" id="checkoutBtn">Checkout</button>
-        </div>
-      </div>
-    </div>
   </section>
 
   <!-- HOW IT WORKS -->
@@ -378,7 +196,7 @@
       </details>
       <details>
         <summary>Can I see the dedication page before I buy?</summary>
-        <p>Absolutely. Use the Live Gift Builder above and tap “Preview QR Dedication Page” to see exactly what your recipient will see when they scan their certificate.</p>
+        <p>Absolutely. Open any package and use the Live Gift Builder on its page, then tap “Preview QR Dedication Page” to see exactly what your recipient will see when they scan their certificate.</p>
       </details>
     </div>
   </section>
@@ -392,36 +210,6 @@
   <p class="footer-note">Symbolic novelty gifts recorded in the Celestial Registry private catalog. Not affiliated with NASA or the International Astronomical Union (IAU).</p>
   <p class="footer-copy">© 2026 Celestial Registry</p>
 </footer>
-
-<!-- QR DEDICATION MODAL -->
-<div class="modal" id="qrModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-panel phone-panel">
-    <button class="modal-close" data-close aria-label="Close">&times;</button>
-    <p class="modal-kicker" id="qrModalTitle">What your recipient sees after scanning</p>
-    <div class="phone">
-      <div class="phone-notch"></div>
-      <div class="phone-screen" id="dedPage"></div>
-    </div>
-  </div>
-</div>
-
-<!-- CHECKOUT MODAL -->
-<div class="modal" id="coModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="coTitle">
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-panel co-panel">
-    <button class="modal-close" data-close aria-label="Close">&times;</button>
-    <p class="eyebrow small"><span class="rule"></span> Checkout <span class="rule"></span></p>
-    <h3 id="coTitle">Your Order</h3>
-    <div class="co-summary" id="coSummary"></div>
-    <div class="co-fields">
-      <p class="co-note">You'll enter your email and dedication details on Stripe's secure checkout page.</p>
-      <p class="co-note">Your certificate is emailed to you right after payment.</p>
-    </div>
-    <p class="disclosure co-disclosure"><strong>Symbolic novelty gift</strong> — every dedication is recorded in the Celestial Registry private catalog. Not an official IAU astronomical designation or legal property deed.</p>
-    <button class="btn btn-gold btn-block" id="coPay">Complete Order</button>
-  </div>
-</div>
 
 <script src="app.js"></script>
 </body>

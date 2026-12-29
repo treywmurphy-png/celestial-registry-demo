@@ -195,6 +195,7 @@
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  const HAS_BUILDER = !!$('#builderForm');
   const fName = $('#fName'), fOcc = $('#fOccasion'), fDate = $('#fDate'), fConst = $('#fConst'), fRegion = $('#fRegion'), fNote = $('#fNote');
   const fFirst = $('#fFirst'), fSecond = $('#fSecond'), fCName = $('#fCName'), fBinary = $('#fBinary'), fSector = $('#fSector');
   const starNameInputs = Array.from(document.querySelectorAll('.star-name'));
@@ -916,50 +917,54 @@
   }
 
   /* ---------- Events ---------- */
-  document.querySelectorAll('.switch-btn').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
-  [fName, fFirst, fSecond, fCName, fOcc, fDate, fNote, ...starNameInputs].forEach(el => el.addEventListener('input', render));
-  fBinary.addEventListener('change', () => { state.binIdx = Math.max(0, BINARIES.findIndex(b => b.n === fBinary.value)); newRegId(); render(); });
-  fSector.addEventListener('change', () => { state.secIdx = Math.max(0, SECTORS.findIndex(b => b.n === fSector.value)); newRegId(); render(); });
-  fConst.addEventListener('change', () => { newRegId(); render(); });
-  if (fRegion) fRegion.addEventListener('change', () => { newRegId(); render(); });
-  $('#assignBtn').addEventListener('click', () => {
-    if (isHomePkg() && state.home && state.home.cands && state.home.cands.length) {
-      state.homeIdx = (state.homeIdx + 1) % state.home.cands.length;
-      applyHomePick();
-      renderHomeResult();
-    } else if (state.mode === 'star') { const c = fConst.value; state.starIdx[c] = (state.starIdx[c] + 1) % STARS[c].length; }
-    else if (state.mode === 'couple') state.binIdx = (state.binIdx + 1) % BINARIES.length;
-    else if (state.mode === 'custom') { state.secIdx = (state.secIdx + 1) % SECTORS.length; state.shapeIdx = (state.shapeIdx + 1) % SHAPES.length; }
-    else state.moonPlot++;
-    newRegId(); render();
-  });
-  document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
-    const k = b.dataset.pick;
-    if (PACKAGES[k].mode !== state.mode) setMode(PACKAGES[k].mode);
-    state.pkg = k; applyHomePick(); renderPkgChoice(); renderHomeResult(); render();
-    const target = (PACKAGES[k].home && state.mode !== 'moon') ? $('#homeFinder') : $('#builder');
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }));
+  if (HAS_BUILDER) {
+    document.querySelectorAll('.switch-btn').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+    [fName, fFirst, fSecond, fCName, fOcc, fDate, fNote, ...starNameInputs].forEach(el => el.addEventListener('input', render));
+    fBinary.addEventListener('change', () => { state.binIdx = Math.max(0, BINARIES.findIndex(b => b.n === fBinary.value)); newRegId(); render(); });
+    fSector.addEventListener('change', () => { state.secIdx = Math.max(0, SECTORS.findIndex(b => b.n === fSector.value)); newRegId(); render(); });
+    fConst.addEventListener('change', () => { newRegId(); render(); });
+    if (fRegion) fRegion.addEventListener('change', () => { newRegId(); render(); });
+    $('#assignBtn').addEventListener('click', () => {
+      if (isHomePkg() && state.home && state.home.cands && state.home.cands.length) {
+        state.homeIdx = (state.homeIdx + 1) % state.home.cands.length;
+        applyHomePick();
+        renderHomeResult();
+      } else if (state.mode === 'star') { const c = fConst.value; state.starIdx[c] = (state.starIdx[c] + 1) % STARS[c].length; }
+      else if (state.mode === 'couple') state.binIdx = (state.binIdx + 1) % BINARIES.length;
+      else if (state.mode === 'custom') { state.secIdx = (state.secIdx + 1) % SECTORS.length; state.shapeIdx = (state.shapeIdx + 1) % SHAPES.length; }
+      else state.moonPlot++;
+      newRegId(); render();
+    });
+    document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.pick;
+      if (PACKAGES[k].mode !== state.mode) setMode(PACKAGES[k].mode);
+      state.pkg = k; applyHomePick(); renderPkgChoice(); renderHomeResult(); render();
+      const target = (PACKAGES[k].home && state.mode !== 'moon') ? $('#homeFinder') : $('#builder');
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
 
-  /* Modals */
-  let lastFocus = null;
-  function openModal(m) { lastFocus = document.activeElement; m.classList.add('open'); m.setAttribute('aria-hidden', 'false'); document.body.classList.add('locked'); m.querySelector('.modal-close').focus(); }
-  function closeModals() { document.querySelectorAll('.modal.open').forEach(m => { m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); }); document.body.classList.remove('locked'); if (lastFocus) lastFocus.focus(); }
-  $('#qrBtn').addEventListener('click', () => { renderDedication(); openModal($('#qrModal')); });
-  $('#checkoutBtn').addEventListener('click', () => { renderCheckout(); openModal($('#coModal')); });
-  $('#coPay').addEventListener('click', () => { const url = checkoutUrl(); if (url) window.location.href = url; });
-  $('#homeBtn').addEventListener('click', findHome);
-  $('#fHome').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); findHome(); } });
-  $('#homeUpgrade').addEventListener('click', () => {
-    if (state.mode === 'moon') return;
-    state.pkg = DEFAULT_PKG[state.mode];
-    applyHomePick();
-    renderPkgChoice();
-    renderHomeResult();
-    render();
-  });
-  document.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeModals));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
+    /* Modals */
+    let lastFocus = null;
+    function openModal(m) { lastFocus = document.activeElement; m.classList.add('open'); m.setAttribute('aria-hidden', 'false'); document.body.classList.add('locked'); m.querySelector('.modal-close').focus(); }
+    function closeModals() { document.querySelectorAll('.modal.open').forEach(m => { m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); }); document.body.classList.remove('locked'); if (lastFocus) lastFocus.focus(); }
+    $('#qrBtn').addEventListener('click', () => { renderDedication(); openModal($('#qrModal')); });
+    $('#checkoutBtn').addEventListener('click', () => { renderCheckout(); openModal($('#coModal')); });
+    $('#coPay').addEventListener('click', () => { const url = checkoutUrl(); if (url) window.location.href = url; });
+    $('#homeBtn').addEventListener('click', findHome);
+    $('#fHome').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); findHome(); } });
+    $('#homeUpgrade').addEventListener('click', () => {
+      if (state.mode === 'moon') return;
+      state.pkg = DEFAULT_PKG[state.mode];
+      applyHomePick();
+      renderPkgChoice();
+      renderHomeResult();
+      render();
+    });
+    document.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeModals));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
+
+
+  }
 
   /* ---------- Starfield canvas ---------- */
   const canvas = $('#starfield'), ctx = canvas.getContext('2d');
@@ -989,8 +994,12 @@
   sizeCanvas(); draw(0);
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { sizeCanvas(); if (reduce) draw(0); }, 150); });
 
-  /* ---------- Init ---------- */
-  newRegId();
+  if (HAS_BUILDER) {
+    const fixed = document.body.dataset.product;
+    if (fixed && DEFAULT_PKG[fixed]) { state.mode = fixed; state.pkg = DEFAULT_PKG[fixed]; }
+    newRegId();
+    if (fixed) setMode(fixed);
+  }
   // Sale display: banner, struck-through regular prices and 25% OFF tags only while the sale is on.
   (function () {
     const banner = $('#saleBanner');
@@ -1004,7 +1013,9 @@
       document.body.classList.add('sale-on');
     }
   })();
-  renderPkgChoice();
-  renderHomeResult();
-  render();
+  if (HAS_BUILDER) {
+    renderPkgChoice();
+    renderHomeResult();
+    render();
+  }
 })();
