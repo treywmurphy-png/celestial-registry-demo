@@ -171,17 +171,17 @@
   ].filter(s => s[5] <= 4.5 && s[0] !== 'ATR' && s[0] !== 'DENEBKAITOS' && s[0] !== 'ALHALE').map(([code, n, c, raH, decD, mag]) => ({ code, n, c, raH, decD, mag }));
 
   const PACKAGES = {
-    'star-digital': { mode: 'star', name: 'Single Star — Digital Keepsake', price: 29, pay: 'https://buy.stripe.com/00w5kFgI02LJ0ko44Y5J601' },
-    'star-home':    { mode: 'star', name: 'Single Star — Visible From Home', price: 59, pay: 'https://buy.stripe.com/8x25kF77qaeb1osdFy5J609', home: true },
-    'couple-digital': { mode: 'couple', name: 'Couples Binary Star — Digital Keepsake', price: 49, pay: 'https://buy.stripe.com/cNi9AV3Ve8637MQ30U5J603' },
-    'couple-home':    { mode: 'couple', name: 'Couples Binary Star — Visible From Home', price: 89, pay: 'https://buy.stripe.com/6oU5kF77q2LJ5EI8le5J60a', home: true },
-    'custom-digital': { mode: 'custom', name: 'Custom Constellation — Digital Keepsake', price: 79, pay: 'https://buy.stripe.com/00w6oJajC3PN3wA7ha5J605' },
-    'custom-home':    { mode: 'custom', name: 'Custom Constellation — Visible From Home', price: 129, pay: 'https://buy.stripe.com/00w3cxdvOcmj9UY7ha5J60b', home: true },
+    // Dec 29, 2026: every star package is Visible From Home.
+    'star-home':    { mode: 'star', name: 'Single Star — Visible From Home', price: 39, pay: 'https://buy.stripe.com/fZu3cx0J22LJ2sw8le5J60c', home: true },
+    'couple-home':    { mode: 'couple', name: 'Couples Binary Star — Visible From Home', price: 59, pay: 'https://buy.stripe.com/cNibJ363meur1oscBu5J60d', home: true },
+    'custom-home':    { mode: 'custom', name: 'Custom Constellation — Visible From Home', price: 89, pay: 'https://buy.stripe.com/8x26oJgI05XVffiatm5J60e', home: true },
     'moon-digital': { mode: 'moon', name: 'Lunar Keepsake Acre — Digital Deed & Moon Map', price: 25, pay: 'https://buy.stripe.com/9B628t1N60DB8QUfNG5J607' },
+    'bundle-valentine': { mode: 'couple', name: "Valentine's Bundle — Couples Binary Star + Lunar Keepsake Acre", price: 69, pay: 'https://buy.stripe.com/3cI3cx63m3PN8QU44Y5J60f', home: true, bundle: true },
   };
+  const DEFAULT_PKG = { star: 'star-home', couple: 'couple-home', custom: 'custom-home', moon: 'moon-digital' };
 
   /* ---------- State ---------- */
-  const state = { mode: 'star', starIdx: { }, moonPlot: 1, binIdx: 0, secIdx: 0, shapeIdx: 0, pkg: 'star-digital', regId: '', home: null, homeIdx: 0, starCode: '' };
+  const state = { mode: 'star', starIdx: { }, moonPlot: 1, binIdx: 0, secIdx: 0, shapeIdx: 0, pkg: 'star-home', regId: '', home: null, homeIdx: 0, starCode: '' };
   Object.keys(STARS).forEach(c => state.starIdx[c] = 0);
 
   const $ = s => document.querySelector(s);
@@ -258,11 +258,9 @@
   }
 
   /* ---------- Package choices ---------- */
-  function renderPkgChoice() {
-    const wrap = $('#pkgChoice');
-    wrap.innerHTML = Object.entries(PACKAGES).filter(([, p]) => p.mode === state.mode).map(([k, p]) =>
-      '<button type="button" class="pkg-opt' + (state.pkg === k ? ' active' : '') + '" data-pkg="' + k + '"><span>' + esc(p.name.split(' — ')[1]) + '</span><b>$' + p.price + '</b></button>').join('');
-  }
+  // The Digital / Visible From Home package toggle was removed: every star is Visible From Home.
+  function renderPkgChoice() {}
+  function isBundle() { return !!(PACKAGES[state.pkg] && PACKAGES[state.pkg].bundle); }
 
 
   /* ---------- Visible From Home ---------- */
@@ -558,6 +556,11 @@
   }
 
   function assignedCode() {
+    if (isBundle()) {
+      const hp = currentHomePick();
+      const bin = hp ? hp.o.code : (BINARIES[state.binIdx].code || slugCode(BINARIES[state.binIdx].n));
+      return bin + '-' + slugCode(currentMoon().plot);
+    }
     if (isHomePkg() && currentHomePick()) return currentHomePick().o.code;
     if (state.mode === 'star') return slugCode(currentStar().n);
     if (state.mode === 'couple') return BINARIES[state.binIdx].code || slugCode(BINARIES[state.binIdx].n);
@@ -871,6 +874,7 @@
       '<div class="co-row"><span>Package</span><b>' + esc(p.name) + '</b></div>' +
       '<div class="co-row"><span>' + (state.mode === 'custom' ? 'Constellation' : 'Dedicated to') + '</span><b>' + esc(name) + '</b></div>' +
       '<div class="co-row"><span>' + labelMap[state.mode] + '</span><b>' + esc(detail) + '</b></div>' +
+      (isBundle() ? '<div class="co-row"><span>Lunar acre</span><b>' + esc(currentMoon().plot) + ' · ' + esc(fRegion.value) + '</b></div>' : '') +
       '<div class="co-row"><span>Registry ID</span><b>' + esc(state.regId) + '</b></div>' +
       (isHomePkg() && !currentHomePick() ? '<div class="co-row"><span>Location</span><b>Add a city or ZIP in “Find a Star Above Your Home” so we can choose the star</b></div>' : '') +
       '<div class="co-row total"><span>Total</span><b>$' + p.price + '.00</b></div>';
@@ -889,7 +893,7 @@
     $('#nameWrap').classList.toggle('hidden', mode === 'couple' || mode === 'custom');
     $('#coupleWrap').classList.toggle('hidden', mode !== 'couple');
     $('#customWrap').classList.toggle('hidden', mode !== 'custom');
-    if (PACKAGES[state.pkg].mode !== mode) state.pkg = mode + '-digital';
+    if (PACKAGES[state.pkg].mode !== mode) state.pkg = DEFAULT_PKG[mode];
     if (state.home) {
       state.home.cands = candidatesFor(state.mode, state.home);
       state.homeIdx = 0;
@@ -919,10 +923,6 @@
     else state.moonPlot++;
     newRegId(); render();
   });
-  $('#pkgChoice').addEventListener('click', e => {
-    const b = e.target.closest('[data-pkg]'); if (!b) return;
-    state.pkg = b.dataset.pkg; applyHomePick(); renderPkgChoice(); renderHomeResult(); render();
-  });
   document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.pick;
     if (PACKAGES[k].mode !== state.mode) setMode(PACKAGES[k].mode);
@@ -942,7 +942,7 @@
   $('#fHome').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); findHome(); } });
   $('#homeUpgrade').addEventListener('click', () => {
     if (state.mode === 'moon') return;
-    state.pkg = state.mode + '-home';
+    state.pkg = DEFAULT_PKG[state.mode];
     applyHomePick();
     renderPkgChoice();
     renderHomeResult();
@@ -981,6 +981,14 @@
 
   /* ---------- Init ---------- */
   newRegId();
+  // Valentine's Bundle is available through Feb 14, 2027 (US Eastern); hidden from Feb 15, 2027 00:00 ET.
+  (function () {
+    const vb = $('#valentineBundle');
+    if (!vb) return;
+    const endsAt = Date.parse('2027-02-15T05:00:00Z');
+    if (Date.now() < endsAt) vb.hidden = false;
+    else if (isBundle()) state.pkg = 'couple-home';
+  })();
   renderPkgChoice();
   renderHomeResult();
   render();
