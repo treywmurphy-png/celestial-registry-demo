@@ -897,7 +897,7 @@
       const on = b.dataset.mode === mode; b.classList.toggle('active', on); b.setAttribute('aria-selected', on);
     });
     $('#constWrap').classList.toggle('hidden', mode !== 'star' || isHomePkg());
-    $('#regionWrap').classList.toggle('hidden', mode !== 'moon');
+    if ($('#regionWrap')) $('#regionWrap').classList.toggle('hidden', mode !== 'moon');
     $('#binaryWrap').classList.toggle('hidden', mode !== 'couple');
     $('#sectorWrap').classList.toggle('hidden', mode !== 'custom');
     $('#nameWrap').classList.toggle('hidden', mode === 'couple' || mode === 'custom');
@@ -921,7 +921,7 @@
   fBinary.addEventListener('change', () => { state.binIdx = Math.max(0, BINARIES.findIndex(b => b.n === fBinary.value)); newRegId(); render(); });
   fSector.addEventListener('change', () => { state.secIdx = Math.max(0, SECTORS.findIndex(b => b.n === fSector.value)); newRegId(); render(); });
   fConst.addEventListener('change', () => { newRegId(); render(); });
-  fRegion.addEventListener('change', () => { newRegId(); render(); });
+  if (fRegion) fRegion.addEventListener('change', () => { newRegId(); render(); });
   $('#assignBtn').addEventListener('click', () => {
     if (isHomePkg() && state.home && state.home.cands && state.home.cands.length) {
       state.homeIdx = (state.homeIdx + 1) % state.home.cands.length;
